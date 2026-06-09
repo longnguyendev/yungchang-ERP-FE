@@ -1,0 +1,5 @@
+mutation CreateUserAccount($createUserAccountInput: CreateUserAccountInput!) {
+  createUserAccount(createUserAccountInput: $createUserAccountInput) {
+    ...UserAccountFragment
+  }
+}

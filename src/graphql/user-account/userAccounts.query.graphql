@@ -1,0 +1,5 @@
+query UserAccount($employeeCode: String!) {
+  userAccount(employeeCode: $employeeCode) {
+    ...UserAccountFragment
+  }
+}

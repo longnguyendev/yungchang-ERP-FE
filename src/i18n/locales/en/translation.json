@@ -1,0 +1,162 @@
+{
+  "common": {
+    "appName": "Yung Chang ERP",
+    "loading": "Loading..."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "admin": {
+      "title": "Admin Management",
+      "addEmployee": "Add Employee",
+      "addUserAccount": "Add User Account"
+    },
+    "departments": {
+      "title": "Departments",
+      "thietKe": "Design",
+      "mau": "Pattern",
+      "nghiepVu": "Business",
+      "donHang": "Orders",
+      "sinhQuan": "Production",
+      "keToan": "Accounting"
+    }
+  },
+  "header": {
+    "toggleSidebar": "Toggle sidebar",
+    "logout": "Logout",
+    "logoutSuccessToast": "Logged out successfully!"
+  },
+  "auth": {
+    "layout": {
+      "description": "Comprehensive enterprise management system"
+    },
+    "login": {
+      "title": "Login",
+      "description": "Enter your credentials to access the system",
+      "usernamePlaceholder": "Enter username",
+      "passwordPlaceholder": "Enter password",
+      "submit": "Login",
+      "submitting": "Logging in...",
+      "successToast": "Logged in successfully!",
+      "errorToast": "Login failed!"
+    }
+  },
+  "dashboard": {
+    "greeting": "Welcome, {{lastName}} {{firstName}}!",
+    "subtitle": "Yung Chang ERP Enterprise Management System",
+    "stats": {
+      "employees": {
+        "title": "Employees",
+        "value": "Updating",
+        "description": "Total employees"
+      },
+      "accounts": {
+        "title": "Accounts",
+        "value": "Updating",
+        "description": "Total accounts"
+      },
+      "departments": {
+        "title": "Departments",
+        "value": "6",
+        "description": "Total departments"
+      },
+      "activity": {
+        "title": "Activity",
+        "value": "Active",
+        "description": "System status"
+      }
+    }
+  },
+  "admin": {
+    "addEmployee": {
+      "title": "Add Employee",
+      "description": "Enter information to create a new employee in the system",
+      "employeeIdPlaceholder": "Enter employee ID",
+      "firstNamePlaceholder": "Enter last name",
+      "lastNamePlaceholder": "Enter first name",
+      "isActive": "Active",
+      "submit": "Add Employee",
+      "submitting": "Adding...",
+      "successToast": "Employee added successfully!",
+      "errorToast": "Failed to add employee!"
+    },
+    "addUserAccount": {
+      "title": "Add User Account",
+      "description": "Enter information to create a login account for the employee",
+      "employeeIdPlaceholder": "Enter employee ID",
+      "usernamePlaceholder": "Enter username",
+      "emailLabel": "Email (optional)",
+      "emailPlaceholder": "Enter email address",
+      "passwordPlaceholder": "Enter password (at least 6 characters)",
+      "submit": "Add Account",
+      "submitting": "Adding...",
+      "successToast": "Account added successfully!",
+      "errorToast": "Failed to add account!",
+      "EMPLOYEE_NOT_FOUND": "Employee with ID {{employeeId}} not found",
+      "USERNAME_TAKEN": "Username '{{username}}' is already taken"
+    }
+  },
+  "departments": {
+    "comingSoon": {
+      "description": "Feature under development",
+      "bodyText": "The {{department}} department management page will be updated in the next version."
+    },
+    "thietKe": {
+      "title": "Design Department"
+    },
+    "mau": {
+      "title": "Pattern Department"
+    },
+    "nghiepVu": {
+      "title": "Business Department"
+    },
+    "donHang": {
+      "title": "Orders Department"
+    },
+    "sinhQuan": {
+      "title": "Production Department"
+    },
+    "keToan": {
+      "title": "Accounting Department"
+    }
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "The page you are looking for does not exist or has been removed.",
+    "backToDashboard": "Back to Dashboard"
+  },
+  "errors": {
+    "title": "An Error Occurred",
+    "description": "Please try again or contact the administrator."
+  },
+  "fields": {
+    "username": "Username",
+    "password": "Password",
+    "employeeId": "Employee ID",
+    "firstName": "Last Name",
+    "lastName": "First Name",
+    "email": "Email"
+  },
+  "validation": {
+    "required": "{{field}} cannot be empty",
+    "minLength": "{{field}} must be at least {{min}} characters",
+    "invalidEmail": "Invalid email address"
+  },
+  "srOnly": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "error": {
+    "system": {
+      "error": "A system error has occurred. Please try again later.",
+      "tooManyRequests": "You have sent too many requests. Please try again later."
+    },
+    "employee": {
+      "notFound": "Employee with ID {{employeeId}} not found",
+      "alreadyExists": "Employee with ID {{employeeId}} already has an account"
+    },
+    "userAccount": {
+      "userAccountEmployeeExists": "Employee with ID {{employeeId}} already has an account",
+      "alreadyExists": "Username '{{username}}' already exists"
+    }
+  }
+}

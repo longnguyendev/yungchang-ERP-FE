@@ -1,0 +1,12 @@
+fragment UserAccountFragment on UserAccount {
+  id
+  employeeId
+  username
+  email
+  isActive
+  employee {
+    id
+    firstName
+    lastName
+  }
+}

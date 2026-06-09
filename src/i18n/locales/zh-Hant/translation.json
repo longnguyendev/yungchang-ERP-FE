@@ -1,0 +1,162 @@
+{
+  "common": {
+    "appName": "Yung Chang ERP",
+    "loading": "載入中..."
+  },
+  "nav": {
+    "dashboard": "儀表板",
+    "admin": {
+      "title": "管理員管理",
+      "addEmployee": "新增員工",
+      "addUserAccount": "新增使用者帳號"
+    },
+    "departments": {
+      "title": "各部門",
+      "thietKe": "設計",
+      "mau": "樣板",
+      "nghiepVu": "業務",
+      "donHang": "訂單",
+      "sinhQuan": "生產",
+      "keToan": "會計"
+    }
+  },
+  "header": {
+    "toggleSidebar": "切換側邊欄",
+    "logout": "登出",
+    "logoutSuccessToast": "登出成功！"
+  },
+  "auth": {
+    "layout": {
+      "description": "全方位企業管理系統"
+    },
+    "login": {
+      "title": "登入",
+      "description": "請輸入資訊以登入系統",
+      "usernamePlaceholder": "請輸入使用者名稱",
+      "passwordPlaceholder": "請輸入密碼",
+      "submit": "登入",
+      "submitting": "登入中...",
+      "successToast": "登入成功！",
+      "errorToast": "登入失敗！"
+    }
+  },
+  "dashboard": {
+    "greeting": "歡迎，{{lastName}} {{firstName}}！",
+    "subtitle": "Yung Chang ERP 企業管理系統",
+    "stats": {
+      "employees": {
+        "title": "員工",
+        "value": "更新中",
+        "description": "員工總數"
+      },
+      "accounts": {
+        "title": "帳號",
+        "value": "更新中",
+        "description": "帳號總數"
+      },
+      "departments": {
+        "title": "部門",
+        "value": "6",
+        "description": "部門總數"
+      },
+      "activity": {
+        "title": "活動",
+        "value": "運行中",
+        "description": "系統狀態"
+      }
+    }
+  },
+  "admin": {
+    "addEmployee": {
+      "title": "新增員工",
+      "description": "請輸入資訊以在系統中建立新員工",
+      "employeeIdPlaceholder": "請輸入員工編號",
+      "firstNamePlaceholder": "請輸入姓",
+      "lastNamePlaceholder": "請輸入名",
+      "isActive": "啟用",
+      "submit": "新增員工",
+      "submitting": "新增中...",
+      "successToast": "員工新增成功！",
+      "errorToast": "員工新增失敗！"
+    },
+    "addUserAccount": {
+      "title": "新增使用者帳號",
+      "description": "請輸入資訊以為員工建立登入帳號",
+      "employeeIdPlaceholder": "請輸入員工編號",
+      "usernamePlaceholder": "請輸入使用者名稱",
+      "emailLabel": "電子郵件（選填）",
+      "emailPlaceholder": "請輸入電子郵件地址",
+      "passwordPlaceholder": "請輸入密碼（至少 6 個字元）",
+      "submit": "新增帳號",
+      "submitting": "新增中...",
+      "successToast": "帳號新增成功！",
+      "errorToast": "帳號新增失敗！",
+      "EMPLOYEE_NOT_FOUND": "找不到 ID 為 {{employeeId}} 的員工",
+      "USERNAME_TAKEN": "使用者名稱 '{{username}}' 已被使用"
+    }
+  },
+  "departments": {
+    "comingSoon": {
+      "description": "功能開發中",
+      "bodyText": "{{department}}管理頁面將於下一個版本更新。"
+    },
+    "thietKe": {
+      "title": "設計部門"
+    },
+    "mau": {
+      "title": "樣板部門"
+    },
+    "nghiepVu": {
+      "title": "業務部門"
+    },
+    "donHang": {
+      "title": "訂單部門"
+    },
+    "sinhQuan": {
+      "title": "生產部門"
+    },
+    "keToan": {
+      "title": "會計部門"
+    }
+  },
+  "notFound": {
+    "title": "頁面不存在",
+    "description": "您正在尋找的頁面不存在或已被刪除。",
+    "backToDashboard": "返回儀表板"
+  },
+  "errors": {
+    "title": "發生錯誤",
+    "description": "請重試或聯絡管理員。"
+  },
+  "fields": {
+    "username": "使用者名稱",
+    "password": "密碼",
+    "employeeId": "員工編號",
+    "firstName": "姓",
+    "lastName": "名",
+    "email": "電子郵件"
+  },
+  "validation": {
+    "required": "{{field}}不能為空",
+    "minLength": "{{field}}必須至少包含 {{min}} 個字元",
+    "invalidEmail": "電子郵件地址無效"
+  },
+  "srOnly": {
+    "showPassword": "顯示密碼",
+    "hidePassword": "隱藏密碼"
+  },
+  "error": {
+    "system": {
+      "error": "系統發生錯誤。請稍後再試。",
+      "tooManyRequests": "您發送了太多請求。請稍後再試。"
+    },
+    "employee": {
+      "notFound": "找不到 ID 為 {{employeeId}} 的員工",
+      "alreadyExists": "ID 為 {{employeeId}} 的員工已有帳號"
+    },
+    "userAccount": {
+      "userAccountEmployeeExists": "ID 為 {{employeeId}} 的員工已有帳號",
+      "alreadyExists": "使用者名稱 '{{username}}' 已存在"
+    }
+  }
+}
