@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { SupportedLanguage } from '../index';
 
 const LANGUAGE_OPTIONS: { code: SupportedLanguage; label: string }[] = [
-  { code: 'vi', label: 'Tieng Viet' },
+  { code: 'vi', label: 'Tiếng Việt' },
   { code: 'en', label: 'English' },
   { code: 'zh-Hant', label: '繁體中文' },
 ];

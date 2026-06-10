@@ -15,7 +15,7 @@ const config: CodegenConfig = {
         },
         {
           add: {
-            content: "import { GraphqlErrorCustomParams } from '@/types';",
+            content: "import { GraphqlAppError } from '@/types';",
           },
         },
         "typescript",
@@ -34,7 +34,7 @@ const config: CodegenConfig = {
           DateTime: "string",
           Timestamp: "number",
         },
-        errorType: "GraphqlErrorCustomParams",
+        errorType: "GraphqlAppError",
         declarationKind: "interface",
       },
     },

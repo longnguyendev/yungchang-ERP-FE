@@ -7,7 +7,7 @@ export type Incremental<T> =
       [P in keyof T]?: P extends " $fragmentName" | "__typename" ? T[P] : never;
     };
 import { RequestInit } from "@/helpers";
-import { GraphqlErrorCustomParams } from "@/types";
+import { GraphqlAppError } from "@/types";
 import {
   useQuery,
   useInfiniteQuery,
@@ -58,8 +58,6 @@ export interface Employee {
   __typename?: "Employee";
   createdAt: Scalars["DateTime"]["output"];
   createdBy?: Maybe<Scalars["String"]["output"]>;
-  deletedAt?: Maybe<Scalars["DateTime"]["output"]>;
-  deletedBy?: Maybe<Scalars["String"]["output"]>;
   firstName: Scalars["String"]["output"];
   id: Scalars["String"]["output"];
   isActive: Scalars["Boolean"]["output"];
@@ -134,17 +132,29 @@ export interface MutationUpdateUserAccountArgs {
 export interface Query {
   __typename?: "Query";
   employee: Employee;
+  employees: Array<Employee>;
   me: UserAccount;
   refreshToken: Auth;
   userAccount: UserAccount;
+  userAccounts: Array<UserAccount>;
 }
 
 export interface QueryEmployeeArgs {
-  code: Scalars["String"]["input"];
+  id: Scalars["String"]["input"];
+}
+
+export interface QueryEmployeesArgs {
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  take?: InputMaybe<Scalars["Int"]["input"]>;
 }
 
 export interface QueryUserAccountArgs {
-  employeeCode: Scalars["String"]["input"];
+  id: Scalars["String"]["input"];
+}
+
+export interface QueryUserAccountsArgs {
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  take?: InputMaybe<Scalars["Int"]["input"]>;
 }
 
 export interface ResetPasswordInput {
@@ -289,7 +299,7 @@ export type EmployeeFragmentFragment = {
 };
 
 export type EmployeeQueryVariables = Exact<{
-  code: string;
+  id: string;
 }>;
 
 export interface EmployeeQuery {
@@ -328,7 +338,7 @@ export type UserAccountFragmentFragment = {
 };
 
 export type UserAccountQueryVariables = Exact<{
-  employeeCode: string;
+  userAccountId: string;
 }>;
 
 export interface UserAccountQuery {
@@ -388,7 +398,7 @@ export const MeDocument = `
 }
     ${UserFragmentFragmentDoc}`;
 
-export const useMeQuery = <TData = MeQuery, TError = GraphqlErrorCustomParams>(
+export const useMeQuery = <TData = MeQuery, TError = GraphqlAppError>(
   variables?: MeQueryVariables,
   options?: Omit<UseQueryOptions<MeQuery, TError, TData>, "queryKey"> & {
     queryKey?: UseQueryOptions<MeQuery, TError, TData>["queryKey"];
@@ -406,7 +416,7 @@ useMeQuery.getKey = (variables?: MeQueryVariables) =>
 
 export const useInfiniteMeQuery = <
   TData = InfiniteData<MeQuery>,
-  TError = GraphqlErrorCustomParams,
+  TError = GraphqlAppError,
 >(
   variables: MeQueryVariables,
   options: Omit<UseInfiniteQueryOptions<MeQuery, TError, TData>, "queryKey"> & {
@@ -450,7 +460,7 @@ export const RefreshTokenDocument = `
 
 export const useRefreshTokenQuery = <
   TData = RefreshTokenQuery,
-  TError = GraphqlErrorCustomParams,
+  TError = GraphqlAppError,
 >(
   variables?: RefreshTokenQueryVariables,
   options?: Omit<
@@ -476,7 +486,7 @@ useRefreshTokenQuery.getKey = (variables?: RefreshTokenQueryVariables) =>
 
 export const useInfiniteRefreshTokenQuery = <
   TData = InfiniteData<RefreshTokenQuery>,
-  TError = GraphqlErrorCustomParams,
+  TError = GraphqlAppError,
 >(
   variables: RefreshTokenQueryVariables,
   options: Omit<
@@ -534,10 +544,7 @@ export const SignInDocument = `
 }
     `;
 
-export const useSignInMutation = <
-  TError = GraphqlErrorCustomParams,
-  TContext = unknown,
->(
+export const useSignInMutation = <TError = GraphqlAppError, TContext = unknown>(
   options?: UseMutationOptions<
     SignInMutation,
     TError,
@@ -577,7 +584,7 @@ export const SignOutDocument = `
     `;
 
 export const useSignOutMutation = <
-  TError = GraphqlErrorCustomParams,
+  TError = GraphqlAppError,
   TContext = unknown,
 >(
   options?: UseMutationOptions<
@@ -622,7 +629,7 @@ export const CreateEmployeeDocument = `
     ${EmployeeFragmentFragmentDoc}`;
 
 export const useCreateEmployeeMutation = <
-  TError = GraphqlErrorCustomParams,
+  TError = GraphqlAppError,
   TContext = unknown,
 >(
   options?: UseMutationOptions<
@@ -659,8 +666,8 @@ useCreateEmployeeMutation.fetcher = (
   );
 
 export const EmployeeDocument = `
-    query Employee($code: String!) {
-  employee(code: $code) {
+    query Employee($id: String!) {
+  employee(id: $id) {
     ...EmployeeFragment
   }
 }
@@ -668,7 +675,7 @@ export const EmployeeDocument = `
 
 export const useEmployeeQuery = <
   TData = EmployeeQuery,
-  TError = GraphqlErrorCustomParams,
+  TError = GraphqlAppError,
 >(
   variables: EmployeeQueryVariables,
   options?: Omit<UseQueryOptions<EmployeeQuery, TError, TData>, "queryKey"> & {
@@ -692,7 +699,7 @@ useEmployeeQuery.getKey = (variables: EmployeeQueryVariables) => [
 
 export const useInfiniteEmployeeQuery = <
   TData = InfiniteData<EmployeeQuery>,
-  TError = GraphqlErrorCustomParams,
+  TError = GraphqlAppError,
 >(
   variables: EmployeeQueryVariables,
   options: Omit<
@@ -746,7 +753,7 @@ export const CreateUserAccountDocument = `
     ${UserAccountFragmentFragmentDoc}`;
 
 export const useCreateUserAccountMutation = <
-  TError = GraphqlErrorCustomParams,
+  TError = GraphqlAppError,
   TContext = unknown,
 >(
   options?: UseMutationOptions<
@@ -783,8 +790,8 @@ useCreateUserAccountMutation.fetcher = (
   );
 
 export const UserAccountDocument = `
-    query UserAccount($employeeCode: String!) {
-  userAccount(employeeCode: $employeeCode) {
+    query UserAccount($userAccountId: String!) {
+  userAccount(id: $userAccountId) {
     ...UserAccountFragment
   }
 }
@@ -792,7 +799,7 @@ export const UserAccountDocument = `
 
 export const useUserAccountQuery = <
   TData = UserAccountQuery,
-  TError = GraphqlErrorCustomParams,
+  TError = GraphqlAppError,
 >(
   variables: UserAccountQueryVariables,
   options?: Omit<
@@ -819,7 +826,7 @@ useUserAccountQuery.getKey = (variables: UserAccountQueryVariables) => [
 
 export const useInfiniteUserAccountQuery = <
   TData = InfiniteData<UserAccountQuery>,
-  TError = GraphqlErrorCustomParams,
+  TError = GraphqlAppError,
 >(
   variables: UserAccountQueryVariables,
   options: Omit<

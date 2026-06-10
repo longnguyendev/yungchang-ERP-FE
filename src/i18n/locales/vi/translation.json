@@ -86,7 +86,7 @@
       "usernamePlaceholder": "Nhập tên đăng nhập",
       "emailLabel": "Email (không bắt buộc)",
       "emailPlaceholder": "Nhập địa chỉ email",
-      "passwordPlaceholder": "Nhập mật khẩu (tối thiểu 6 ký tự)",
+      "passwordPlaceholder": "Nhập mật khẩu (tối thiểu 8 ký tự)",
       "submit": "Thêm tài khoản",
       "submitting": "Đang thêm...",
       "successToast": "Thêm tài khoản thành công!",
@@ -147,6 +147,7 @@
   },
   "errors": {
     "system": {
+      "unauthorized": "Bạn không có quyền truy cập. Vui lòng đăng nhập lại.",
       "internalServerError": "Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.",
       "tooManyRequests": "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau.",
       "forbidden": "Tên đăng nhập '{{username}}' đã bị khoá, vui lòng liên hệ quản trị viên"
@@ -157,7 +158,8 @@
     },
     "userAccount": {
       "userAccountEmployeeExists": "Nhân viên với mã {{employeeId}} đã có tài khoản",
-      "alreadyExists": "Tên đăng nhập '{{username}}' đã tồn tại"
+      "alreadyExists": "Tên đăng nhập '{{username}}' đã tồn tại",
+      "invalidPassword": "Mật khẩu phải có ít nhất 8 ký tự"
     }
   }
 }

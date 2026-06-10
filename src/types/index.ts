@@ -1,11 +1,13 @@
 import { GraphQLError } from "graphql";
 
-export type GraphqlErrorCustomParams = GraphQLError & {
-  extensions: {
-    originalError: {
-      i18nKey: string;
-      params: Record<string, unknown>;
-      statusCode: number;
-    };
+export interface GraphqlOriginalError {
+  i18nKey: string;
+  statusCode: number;
+  params?: Record<string, unknown>;
+}
+
+export type GraphqlAppError = GraphQLError & {
+  extensions: GraphQLError["extensions"] & {
+    originalError?: GraphqlOriginalError;
   };
 };

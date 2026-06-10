@@ -15,7 +15,7 @@ import App from "./App";
 import { translateError } from "./helpers";
 import i18next from "./i18n"; // Initialize i18next before rendering
 import "./index.css";
-import { GraphqlErrorCustomParams } from "./types";
+import { GraphqlAppError } from "./types";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -27,9 +27,7 @@ const queryClient = new QueryClient({
   },
   queryCache: new QueryCache({
     onError: (error) => {
-      const { i18nKey, params } = translateError(
-        error as GraphqlErrorCustomParams,
-      );
+      const { i18nKey, params } = translateError(error as GraphqlAppError);
       toast.error(i18next.t(i18nKey, params));
     },
   }),

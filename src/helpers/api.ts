@@ -4,7 +4,7 @@ import { GraphQLError } from "graphql";
 import { API_URL, LOCAL_STORAGE_FIELDS } from "@/constants";
 import { RefreshTokenDocument } from "@/generated";
 import { addLocalStorage, removeLocalStorage } from "@/helpers";
-import { GraphqlErrorCustomParams } from "@/types";
+import { GraphqlAppError } from "@/types";
 
 let refreshTokenRequest: null | Promise<string> = null;
 
@@ -57,11 +57,11 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   async (response) => {
     const config = response.config;
-    const error: GraphqlErrorCustomParams = response.data?.errors?.[0];
-    if (error && error.extensions.originalError.statusCode === 403) {
+    const error: GraphqlAppError = response.data?.errors?.[0];
+    if (error && error.extensions?.originalError?.statusCode === 403) {
       removeLocalStorage(LOCAL_STORAGE_FIELDS.ACCESS_TOKEN);
     }
-    if (error && error.extensions.originalError.statusCode === 401) {
+    if (error && error.extensions?.originalError?.statusCode === 401) {
       const token = await handleRequest();
       config.headers.Authorization = `Bearer ${token}`;
       return api(config);

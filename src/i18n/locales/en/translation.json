@@ -86,7 +86,7 @@
       "usernamePlaceholder": "Enter username",
       "emailLabel": "Email (optional)",
       "emailPlaceholder": "Enter email address",
-      "passwordPlaceholder": "Enter password (at least 6 characters)",
+      "passwordPlaceholder": "Enter password (at least 8 characters)",
       "submit": "Add Account",
       "submitting": "Adding...",
       "successToast": "Account added successfully!",
@@ -147,8 +147,10 @@
   },
   "error": {
     "system": {
-      "error": "A system error has occurred. Please try again later.",
-      "tooManyRequests": "You have sent too many requests. Please try again later."
+      "unauthorized": "You are not authorized to access this resource. Please log in again.",
+      "internalServerError": "A system error has occurred. Please try again later.",
+      "tooManyRequests": "You have sent too many requests. Please try again later.",
+      "forbidden": "Username '{{username}}' has been locked, please contact the administrator"
     },
     "employee": {
       "notFound": "Employee with ID {{employeeId}} not found",

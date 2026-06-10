@@ -1,5 +1,5 @@
-query Employee($code: String!) {
-  employee(code: $code) {
+query Employee($id: String!) {
+  employee(id: $id) {
     ...EmployeeFragment
   }
 }

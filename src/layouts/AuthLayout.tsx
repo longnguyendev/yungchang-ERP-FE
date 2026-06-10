@@ -3,6 +3,7 @@ import { Navigate, Outlet } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { LanguageSwitcher } from "@/i18n/components/LanguageSwitcher";
 import { useAuth } from "@/hooks";
 
 export function AuthLayout() {
@@ -12,7 +13,12 @@ export function AuthLayout() {
   if (isAuth && user?.isActive) return <Navigate to="/" replace />;
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen relative">
+      {/* Language switcher — top-right corner */}
+      <div className="absolute top-4 right-4 z-10">
+        <LanguageSwitcher />
+      </div>
+
       {/* Left decorative panel */}
       <div className="hidden bg-muted lg:flex lg:w-1/2 xl:w-7/12">
         <div className="flex w-full items-center justify-center p-12">
