@@ -10,6 +10,9 @@ const AddEmployeePage = lazy(() => import("@/pages/admin/AddEmployeePage"));
 const AddUserAccountPage = lazy(
   () => import("@/pages/admin/AddUserAccountPage"),
 );
+const AddEmployeeGroupPage = lazy(
+  () => import("@/pages/admin/AddEmployeeGroupPage"),
+);
 const ThietKePage = lazy(() => import("@/pages/departments/ThietKePage"));
 const MauPage = lazy(() => import("@/pages/departments/MauPage"));
 const NghiepVuPage = lazy(() => import("@/pages/departments/NghiepVuPage"));
@@ -36,6 +39,7 @@ function App() {
               <Route path="admin">
                 <Route path="employee" element={<AddEmployeePage />} />
                 <Route path="user-account" element={<AddUserAccountPage />} />
+                <Route path="employee-group" element={<AddEmployeeGroupPage />} />
               </Route>
               <Route path="departments">
                 <Route path="thiet-ke" element={<ThietKePage />} />

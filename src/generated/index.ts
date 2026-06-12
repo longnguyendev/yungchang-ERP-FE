@@ -40,7 +40,13 @@ export interface ChangePasswordInput {
   oldPassword: Scalars["String"]["input"];
 }
 
+export interface CreateEmployeeGroupInput {
+  code: Scalars["String"]["input"];
+  name: Scalars["String"]["input"];
+}
+
 export interface CreateEmployeeInput {
+  employeeGroupId: Scalars["Int"]["input"];
   firstName: Scalars["String"]["input"];
   id: Scalars["String"]["input"];
   isActive?: InputMaybe<Scalars["Boolean"]["input"]>;
@@ -58,6 +64,8 @@ export interface Employee {
   __typename?: "Employee";
   createdAt: Scalars["DateTime"]["output"];
   createdBy?: Maybe<Scalars["String"]["output"]>;
+  employeeGroup?: Maybe<EmployeeGroup>;
+  employeeGroupId: Scalars["Int"]["output"];
   firstName: Scalars["String"]["output"];
   id: Scalars["String"]["output"];
   isActive: Scalars["Boolean"]["output"];
@@ -65,6 +73,45 @@ export interface Employee {
   updatedAt: Scalars["DateTime"]["output"];
   updatedBy?: Maybe<Scalars["String"]["output"]>;
   userAccount?: Maybe<UserAccount>;
+}
+
+export interface EmployeeConnection {
+  __typename?: "EmployeeConnection";
+  edges: Array<EmployeeEdge>;
+  hasNextPage: Scalars["Boolean"]["output"];
+  nodes: Array<Employee>;
+  totalCount: Scalars["Int"]["output"];
+}
+
+export interface EmployeeEdge {
+  __typename?: "EmployeeEdge";
+  cursor: Scalars["String"]["output"];
+  node: Employee;
+}
+
+export interface EmployeeGroup {
+  __typename?: "EmployeeGroup";
+  code: Scalars["String"]["output"];
+  createdAt: Scalars["DateTime"]["output"];
+  createdBy?: Maybe<Scalars["String"]["output"]>;
+  id: Scalars["Int"]["output"];
+  name: Scalars["String"]["output"];
+  updatedAt: Scalars["DateTime"]["output"];
+  updatedBy?: Maybe<Scalars["String"]["output"]>;
+}
+
+export interface EmployeeGroupConnection {
+  __typename?: "EmployeeGroupConnection";
+  edges: Array<EmployeeGroupEdge>;
+  hasNextPage: Scalars["Boolean"]["output"];
+  nodes: Array<EmployeeGroup>;
+  totalCount: Scalars["Int"]["output"];
+}
+
+export interface EmployeeGroupEdge {
+  __typename?: "EmployeeGroupEdge";
+  cursor: Scalars["String"]["output"];
+  node: EmployeeGroup;
 }
 
 export interface MessageResult {
@@ -76,15 +123,18 @@ export interface Mutation {
   __typename?: "Mutation";
   changePassword: MessageResult;
   createEmployee: Employee;
+  createEmployeeGroup: EmployeeGroup;
   createUserAccount: UserAccount;
   forgotPassword: MessageResult;
   regenerateVerifyCode: MessageResult;
   removeEmployee: Employee;
+  removeEmployeeGroup: EmployeeGroup;
   removeUserAccount: UserAccount;
   resetPassword: MessageResult;
   signIn: Auth;
   signOut: UserToken;
   updateEmployee: Employee;
+  updateEmployeeGroup: EmployeeGroup;
   updateUserAccount: UserAccount;
 }
 
@@ -94,6 +144,10 @@ export interface MutationChangePasswordArgs {
 
 export interface MutationCreateEmployeeArgs {
   createEmployeeInput: CreateEmployeeInput;
+}
+
+export interface MutationCreateEmployeeGroupArgs {
+  createEmployeeGroupInput: CreateEmployeeGroupInput;
 }
 
 export interface MutationCreateUserAccountArgs {
@@ -106,6 +160,10 @@ export interface MutationForgotPasswordArgs {
 
 export interface MutationRemoveEmployeeArgs {
   id: Scalars["String"]["input"];
+}
+
+export interface MutationRemoveEmployeeGroupArgs {
+  id: Scalars["Int"]["input"];
 }
 
 export interface MutationRemoveUserAccountArgs {
@@ -124,28 +182,46 @@ export interface MutationUpdateEmployeeArgs {
   updateEmployeeInput: UpdateEmployeeInput;
 }
 
+export interface MutationUpdateEmployeeGroupArgs {
+  updateEmployeeGroupInput: UpdateEmployeeGroupInput;
+}
+
 export interface MutationUpdateUserAccountArgs {
   employeeId: Scalars["String"]["input"];
   updateUserAccountInput: UpdateUserAccountInput;
 }
 
+export interface PaginationArgs {
+  skip?: InputMaybe<Scalars["Int"]["input"]>;
+  take?: InputMaybe<Scalars["Int"]["input"]>;
+}
+
 export interface Query {
   __typename?: "Query";
   employee: Employee;
-  employees: Array<Employee>;
+  employeeGroup: EmployeeGroup;
+  employeeGroups: EmployeeGroupConnection;
+  employees: EmployeeConnection;
   me: UserAccount;
   refreshToken: Auth;
   userAccount: UserAccount;
-  userAccounts: Array<UserAccount>;
+  userAccounts: UserAccountConnection;
 }
 
 export interface QueryEmployeeArgs {
   id: Scalars["String"]["input"];
 }
 
+export interface QueryEmployeeGroupArgs {
+  id: Scalars["Int"]["input"];
+}
+
+export interface QueryEmployeeGroupsArgs {
+  pagination?: InputMaybe<PaginationArgs>;
+}
+
 export interface QueryEmployeesArgs {
-  skip?: InputMaybe<Scalars["Int"]["input"]>;
-  take?: InputMaybe<Scalars["Int"]["input"]>;
+  pagination?: InputMaybe<PaginationArgs>;
 }
 
 export interface QueryUserAccountArgs {
@@ -153,8 +229,7 @@ export interface QueryUserAccountArgs {
 }
 
 export interface QueryUserAccountsArgs {
-  skip?: InputMaybe<Scalars["Int"]["input"]>;
-  take?: InputMaybe<Scalars["Int"]["input"]>;
+  pagination?: InputMaybe<PaginationArgs>;
 }
 
 export interface ResetPasswordInput {
@@ -168,7 +243,14 @@ export interface SignInInput {
   username: Scalars["String"]["input"];
 }
 
+export interface UpdateEmployeeGroupInput {
+  code?: InputMaybe<Scalars["String"]["input"]>;
+  id: Scalars["Int"]["input"];
+  name?: InputMaybe<Scalars["String"]["input"]>;
+}
+
 export interface UpdateEmployeeInput {
+  employeeGroupId?: InputMaybe<Scalars["Int"]["input"]>;
   firstName?: InputMaybe<Scalars["String"]["input"]>;
   id: Scalars["String"]["input"];
   isActive?: InputMaybe<Scalars["Boolean"]["input"]>;
@@ -196,6 +278,20 @@ export interface UserAccount {
   username: Scalars["String"]["output"];
 }
 
+export interface UserAccountConnection {
+  __typename?: "UserAccountConnection";
+  edges: Array<UserAccountEdge>;
+  hasNextPage: Scalars["Boolean"]["output"];
+  nodes: Array<UserAccount>;
+  totalCount: Scalars["Int"]["output"];
+}
+
+export interface UserAccountEdge {
+  __typename?: "UserAccountEdge";
+  cursor: Scalars["String"]["output"];
+  node: UserAccount;
+}
+
 export interface UserToken {
   __typename?: "UserToken";
   createdAt: Scalars["DateTime"]["output"];
@@ -205,7 +301,13 @@ export interface UserToken {
   updatedBy?: Maybe<Scalars["String"]["output"]>;
 }
 
+export interface CreateEmployeeGroupInput {
+  code: string;
+  name: string;
+}
+
 export interface CreateEmployeeInput {
+  employeeGroupId: number;
   firstName: string;
   id: string;
   isActive?: boolean | null | undefined;
@@ -217,6 +319,11 @@ export interface CreateUserAccountInput {
   employeeId: string;
   password: string;
   username: string;
+}
+
+export interface PaginationArgs {
+  skip?: number | null | undefined;
+  take?: number | null | undefined;
 }
 
 export interface SignInInput {
@@ -274,6 +381,56 @@ export type UserFragmentFragment = {
   };
 };
 
+export type CreateEmployeeGroupMutationVariables = Exact<{
+  createEmployeeGroupInput: CreateEmployeeGroupInput;
+}>;
+
+export interface CreateEmployeeGroupMutation {
+  createEmployeeGroup: {
+    id: number;
+    code: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+  };
+}
+
+export type EmployeeGroupFragmentFragment = {
+  id: number;
+  code: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type EmployeeGroupsQueryVariables = Exact<{
+  pagination?: PaginationArgs | null | undefined;
+}>;
+
+export interface EmployeeGroupsQuery {
+  employeeGroups: {
+    hasNextPage: boolean;
+    totalCount: number;
+    edges: Array<{
+      cursor: string;
+      node: {
+        id: number;
+        code: string;
+        name: string;
+        createdAt: string;
+        updatedAt: string;
+      };
+    }>;
+    nodes: Array<{
+      id: number;
+      code: string;
+      name: string;
+      createdAt: string;
+      updatedAt: string;
+    }>;
+  };
+}
+
 export type CreateEmployeeMutationVariables = Exact<{
   createEmployeeInput: CreateEmployeeInput;
 }>;
@@ -284,8 +441,16 @@ export interface CreateEmployeeMutation {
     firstName: string;
     lastName: string;
     isActive: boolean;
+    employeeGroupId: number;
     createdAt: string;
     updatedAt: string;
+    employeeGroup: {
+      id: number;
+      code: string;
+      name: string;
+      createdAt: string;
+      updatedAt: string;
+    } | null;
   };
 }
 
@@ -294,8 +459,16 @@ export type EmployeeFragmentFragment = {
   firstName: string;
   lastName: string;
   isActive: boolean;
+  employeeGroupId: number;
   createdAt: string;
   updatedAt: string;
+  employeeGroup: {
+    id: number;
+    code: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+  } | null;
 };
 
 export type EmployeeQueryVariables = Exact<{
@@ -308,8 +481,16 @@ export interface EmployeeQuery {
     firstName: string;
     lastName: string;
     isActive: boolean;
+    employeeGroupId: number;
     createdAt: string;
     updatedAt: string;
+    employeeGroup: {
+      id: number;
+      code: string;
+      name: string;
+      createdAt: string;
+      updatedAt: string;
+    } | null;
   };
 }
 
@@ -366,16 +547,29 @@ export const UserFragmentFragmentDoc = `
   }
 }
     `;
+export const EmployeeGroupFragmentFragmentDoc = `
+    fragment EmployeeGroupFragment on EmployeeGroup {
+  id
+  code
+  name
+  createdAt
+  updatedAt
+}
+    `;
 export const EmployeeFragmentFragmentDoc = `
     fragment EmployeeFragment on Employee {
   id
   firstName
   lastName
   isActive
+  employeeGroupId
+  employeeGroup {
+    ...EmployeeGroupFragment
+  }
   createdAt
   updatedAt
 }
-    `;
+    ${EmployeeGroupFragmentFragmentDoc}`;
 export const UserAccountFragmentFragmentDoc = `
     fragment UserAccountFragment on UserAccount {
   id
@@ -616,6 +810,149 @@ useSignOutMutation.fetcher = (
 ) =>
   fetcher<SignOutMutation, SignOutMutationVariables>(
     SignOutDocument,
+    variables,
+    options,
+  );
+
+export const CreateEmployeeGroupDocument = `
+    mutation CreateEmployeeGroup($createEmployeeGroupInput: CreateEmployeeGroupInput!) {
+  createEmployeeGroup(createEmployeeGroupInput: $createEmployeeGroupInput) {
+    ...EmployeeGroupFragment
+  }
+}
+    ${EmployeeGroupFragmentFragmentDoc}`;
+
+export const useCreateEmployeeGroupMutation = <
+  TError = GraphqlAppError,
+  TContext = unknown,
+>(
+  options?: UseMutationOptions<
+    CreateEmployeeGroupMutation,
+    TError,
+    CreateEmployeeGroupMutationVariables,
+    TContext
+  >,
+) => {
+  return useMutation<
+    CreateEmployeeGroupMutation,
+    TError,
+    CreateEmployeeGroupMutationVariables,
+    TContext
+  >({
+    mutationKey: ["CreateEmployeeGroup"],
+    mutationFn: (variables?: CreateEmployeeGroupMutationVariables) =>
+      fetcher<
+        CreateEmployeeGroupMutation,
+        CreateEmployeeGroupMutationVariables
+      >(CreateEmployeeGroupDocument, variables)(),
+    ...options,
+  });
+};
+
+useCreateEmployeeGroupMutation.fetcher = (
+  variables: CreateEmployeeGroupMutationVariables,
+  options?: RequestInit["headers"],
+) =>
+  fetcher<CreateEmployeeGroupMutation, CreateEmployeeGroupMutationVariables>(
+    CreateEmployeeGroupDocument,
+    variables,
+    options,
+  );
+
+export const EmployeeGroupsDocument = `
+    query EmployeeGroups($pagination: PaginationArgs) {
+  employeeGroups(pagination: $pagination) {
+    hasNextPage
+    totalCount
+    edges {
+      cursor
+      node {
+        ...EmployeeGroupFragment
+      }
+    }
+    nodes {
+      ...EmployeeGroupFragment
+    }
+  }
+}
+    ${EmployeeGroupFragmentFragmentDoc}`;
+
+export const useEmployeeGroupsQuery = <
+  TData = EmployeeGroupsQuery,
+  TError = GraphqlAppError,
+>(
+  variables?: EmployeeGroupsQueryVariables,
+  options?: Omit<
+    UseQueryOptions<EmployeeGroupsQuery, TError, TData>,
+    "queryKey"
+  > & {
+    queryKey?: UseQueryOptions<EmployeeGroupsQuery, TError, TData>["queryKey"];
+  },
+) => {
+  return useQuery<EmployeeGroupsQuery, TError, TData>({
+    queryKey:
+      variables === undefined
+        ? ["EmployeeGroups"]
+        : ["EmployeeGroups", variables],
+    queryFn: fetcher<EmployeeGroupsQuery, EmployeeGroupsQueryVariables>(
+      EmployeeGroupsDocument,
+      variables,
+    ),
+    ...options,
+  });
+};
+
+useEmployeeGroupsQuery.getKey = (variables?: EmployeeGroupsQueryVariables) =>
+  variables === undefined ? ["EmployeeGroups"] : ["EmployeeGroups", variables];
+
+export const useInfiniteEmployeeGroupsQuery = <
+  TData = InfiniteData<EmployeeGroupsQuery>,
+  TError = GraphqlAppError,
+>(
+  variables: EmployeeGroupsQueryVariables,
+  options: Omit<
+    UseInfiniteQueryOptions<EmployeeGroupsQuery, TError, TData>,
+    "queryKey"
+  > & {
+    queryKey?: UseInfiniteQueryOptions<
+      EmployeeGroupsQuery,
+      TError,
+      TData
+    >["queryKey"];
+  },
+) => {
+  return useInfiniteQuery<EmployeeGroupsQuery, TError, TData>(
+    (() => {
+      const { queryKey: optionsQueryKey, ...restOptions } = options;
+      return {
+        queryKey:
+          (optionsQueryKey ?? variables === undefined)
+            ? ["EmployeeGroups.infinite"]
+            : ["EmployeeGroups.infinite", variables],
+        queryFn: (metaData) =>
+          fetcher<EmployeeGroupsQuery, EmployeeGroupsQueryVariables>(
+            EmployeeGroupsDocument,
+            { ...variables, ...(metaData.pageParam ?? {}) },
+          )(),
+        ...restOptions,
+      };
+    })(),
+  );
+};
+
+useInfiniteEmployeeGroupsQuery.getKey = (
+  variables?: EmployeeGroupsQueryVariables,
+) =>
+  variables === undefined
+    ? ["EmployeeGroups.infinite"]
+    : ["EmployeeGroups.infinite", variables];
+
+useEmployeeGroupsQuery.fetcher = (
+  variables?: EmployeeGroupsQueryVariables,
+  options?: RequestInit["headers"],
+) =>
+  fetcher<EmployeeGroupsQuery, EmployeeGroupsQueryVariables>(
+    EmployeeGroupsDocument,
     variables,
     options,
   );

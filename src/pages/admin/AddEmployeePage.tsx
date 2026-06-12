@@ -15,7 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { useCreateEmployeeMutation } from "@/generated";
+import { useCreateEmployeeMutation, useEmployeeGroupsQuery } from "@/generated";
 
 import {
   createEmployeeSchema,
@@ -27,6 +27,10 @@ export default function AddEmployeePage() {
   const { t } = useTranslation();
 
   const schema = useMemo(() => createEmployeeSchema(t), [t]);
+
+  const { data: groupsData, isLoading: groupsLoading } =
+    useEmployeeGroupsQuery();
+  const employeeGroups = groupsData?.employeeGroups.nodes ?? [];
 
   const {
     register,
@@ -61,6 +65,7 @@ export default function AddEmployeePage() {
         id: values.id,
         firstName: values.firstName,
         lastName: values.lastName,
+        employeeGroupId: values.employeeGroupId,
         isActive: values.isActive,
       },
     });
@@ -86,6 +91,32 @@ export default function AddEmployeePage() {
               />
               {errors.id && (
                 <p className="text-sm text-destructive">{errors.id.message}</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="employeeGroupId">
+                {t("fields.employeeGroup")}
+              </Label>
+              <select
+                id="employeeGroupId"
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={groupsLoading}
+                {...register("employeeGroupId", { valueAsNumber: true })}
+              >
+                <option value="">
+                  {groupsLoading ? "..." : `-- ${t("fields.employeeGroup")} --`}
+                </option>
+                {employeeGroups.map((group) => (
+                  <option key={group.id} value={group.id}>
+                    {group.code} - {group.name}
+                  </option>
+                ))}
+              </select>
+              {errors.employeeGroupId && (
+                <p className="text-sm text-destructive">
+                  {errors.employeeGroupId.message}
+                </p>
               )}
             </div>
 

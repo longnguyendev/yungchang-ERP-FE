@@ -8,7 +8,8 @@
     "admin": {
       "title": "Admin Management",
       "addEmployee": "Add Employee",
-      "addUserAccount": "Add User Account"
+      "addUserAccount": "Add User Account",
+      "addEmployeeGroup": "Add Employee Group"
     },
     "departments": {
       "title": "Departments",
@@ -92,7 +93,17 @@
       "successToast": "Account added successfully!",
       "errorToast": "Failed to add account!",
       "EMPLOYEE_NOT_FOUND": "Employee with ID {{employeeId}} not found",
-      "USERNAME_TAKEN": "Username '{{username}}' is already taken"
+      "USERNAME_TAKEN": "Username {{username}} is already taken"
+    },
+    "addEmployeeGroup": {
+      "title": "Add Employee Group",
+      "description": "Enter information to create a new employee group",
+      "codePlaceholder": "Enter group code",
+      "namePlaceholder": "Enter group name",
+      "submit": "Add Group",
+      "submitting": "Adding...",
+      "successToast": "Employee group added successfully!",
+      "errorToast": "Failed to add employee group!"
     }
   },
   "departments": {
@@ -134,7 +145,10 @@
     "employeeId": "Employee ID",
     "firstName": "Last Name",
     "lastName": "First Name",
-    "email": "Email"
+    "email": "Email",
+    "employeeGroup": "Employee Group",
+    "employeeGroupCode": "Group Code",
+    "employeeGroupName": "Group Name"
   },
   "validation": {
     "required": "{{field}} cannot be empty",
@@ -150,7 +164,7 @@
       "unauthorized": "You are not authorized to access this resource. Please log in again.",
       "internalServerError": "A system error has occurred. Please try again later.",
       "tooManyRequests": "You have sent too many requests. Please try again later.",
-      "forbidden": "Username '{{username}}' has been locked, please contact the administrator"
+      "forbidden": "Username {{username}} has been locked, please contact the administrator"
     },
     "employee": {
       "notFound": "Employee with ID {{employeeId}} not found",
@@ -158,7 +172,7 @@
     },
     "userAccount": {
       "userAccountEmployeeExists": "Employee with ID {{employeeId}} already has an account",
-      "alreadyExists": "Username '{{username}}' already exists"
+      "alreadyExists": "Username {{username}} already exists"
     }
   }
 }

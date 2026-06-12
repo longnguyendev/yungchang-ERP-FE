@@ -1,0 +1,15 @@
+query EmployeeGroups($pagination: PaginationArgs) {
+  employeeGroups(pagination: $pagination) {
+    hasNextPage
+    totalCount
+    edges {
+      cursor
+      node {
+        ...EmployeeGroupFragment
+      }
+    }
+    nodes {
+      ...EmployeeGroupFragment
+    }
+  }
+}

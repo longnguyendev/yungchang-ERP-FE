@@ -1,0 +1,7 @@
+fragment EmployeeGroupFragment on EmployeeGroup {
+  id
+  code
+  name
+  createdAt
+  updatedAt
+}

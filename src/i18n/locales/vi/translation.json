@@ -8,7 +8,8 @@
     "admin": {
       "title": "Quản lý Admin",
       "addEmployee": "Thêm nhân viên",
-      "addUserAccount": "Thêm tài khoản nhân viên"
+      "addUserAccount": "Thêm tài khoản nhân viên",
+      "addEmployeeGroup": "Thêm nhóm nhân viên"
     },
     "departments": {
       "title": "Các phòng ban",
@@ -92,7 +93,17 @@
       "successToast": "Thêm tài khoản thành công!",
       "errorToast": "Thêm tài khoản thất bại!",
       "EMPLOYEE_NOT_FOUND": "Không tìm thấy nhân viên với mã {{employeeId}}",
-      "USERNAME_TAKEN": "Tên đăng nhập '{{username}}' đã tồn tại"
+      "USERNAME_TAKEN": "Tên đăng nhập {{username}} đã tồn tại"
+    },
+    "addEmployeeGroup": {
+      "title": "Thêm nhóm nhân viên",
+      "description": "Nhập thông tin để tạo nhóm nhân viên mới",
+      "codePlaceholder": "Nhập mã nhóm",
+      "namePlaceholder": "Nhập tên nhóm",
+      "submit": "Thêm nhóm",
+      "submitting": "Đang thêm...",
+      "successToast": "Thêm nhóm nhân viên thành công!",
+      "errorToast": "Thêm nhóm nhân viên thất bại!"
     }
   },
   "departments": {
@@ -134,7 +145,10 @@
     "employeeId": "Mã nhân viên",
     "firstName": "Họ",
     "lastName": "Tên",
-    "email": "Email"
+    "email": "Email",
+    "employeeGroup": "Nhóm nhân viên",
+    "employeeGroupCode": "Mã nhóm",
+    "employeeGroupName": "Tên nhóm"
   },
   "validation": {
     "required": "{{field}} không được để trống",
@@ -150,7 +164,7 @@
       "unauthorized": "Bạn không có quyền truy cập. Vui lòng đăng nhập lại.",
       "internalServerError": "Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.",
       "tooManyRequests": "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau.",
-      "forbidden": "Tên đăng nhập '{{username}}' đã bị khoá, vui lòng liên hệ quản trị viên"
+      "forbidden": "Tên đăng nhập {{username}} đã bị khoá, vui lòng liên hệ quản trị viên"
     },
     "employee": {
       "notFound": "Không tìm thấy nhân viên với mã {{employeeId}}",
@@ -158,8 +172,12 @@
     },
     "userAccount": {
       "userAccountEmployeeExists": "Nhân viên với mã {{employeeId}} đã có tài khoản",
-      "alreadyExists": "Tên đăng nhập '{{username}}' đã tồn tại",
-      "invalidPassword": "Mật khẩu phải có ít nhất 8 ký tự"
+      "alreadyExists": "Tên đăng nhập {{username}} đã tồn tại",
+      "invalidPassword": "Mật khẩu phải có ít nhất 8 ký tự",
+      "unauthorized": "Tài khoản hoặc mật khẩu không hợp lệ"
+    },
+    "employeeGroup": {
+      "alreadyExists": "Nhóm nhân viên với mã {{code}} đã tồn tại"
     }
   }
 }

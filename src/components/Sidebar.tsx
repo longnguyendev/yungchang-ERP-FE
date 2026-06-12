@@ -9,6 +9,7 @@ import {
   Calculator,
   UserPlus,
   UserCog,
+  Users,
   type LucideIcon,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
@@ -49,6 +50,11 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           title: t('nav.admin.addUserAccount'),
           path: '/admin/user-account',
           icon: UserCog,
+        },
+        {
+          title: t('nav.admin.addEmployeeGroup'),
+          path: '/admin/employee-group',
+          icon: Users,
         },
       ],
     },

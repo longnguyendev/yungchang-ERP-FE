@@ -1,0 +1,5 @@
+mutation CreateEmployeeGroup($createEmployeeGroupInput: CreateEmployeeGroupInput!) {
+  createEmployeeGroup(createEmployeeGroupInput: $createEmployeeGroupInput) {
+    ...EmployeeGroupFragment
+  }
+}

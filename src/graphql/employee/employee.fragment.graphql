@@ -3,6 +3,10 @@ fragment EmployeeFragment on Employee {
   firstName
   lastName
   isActive
+  employeeGroupId
+  employeeGroup {
+    ...EmployeeGroupFragment
+  }
   createdAt
   updatedAt
 }
