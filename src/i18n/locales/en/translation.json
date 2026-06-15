@@ -1,15 +1,26 @@
 {
   "common": {
     "appName": "Yung Chang ERP",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "showing": "Showing {{from}} to {{to}} of {{total}}",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}} / {{total}}",
+    "active": "Active",
+    "inactive": "Inactive",
+    "noResults": "No results found",
+    "edit": "Edit",
+    "save": "Save",
+    "cannotChange": "Cannot change this ID",
+    "back": "Back"
   },
   "nav": {
     "dashboard": "Dashboard",
     "admin": {
       "title": "Admin Management",
-      "addEmployee": "Add Employee",
-      "addUserAccount": "Add User Account",
-      "addEmployeeGroup": "Add Employee Group"
+      "addEmployee": "Employee Management",
+      "addUserAccount": "Account Management",
+      "addEmployeeGroup": "Employee Group Management"
     },
     "departments": {
       "title": "Departments",
@@ -18,11 +29,16 @@
       "nghiepVu": "Business",
       "donHang": "Orders",
       "sinhQuan": "Production",
-      "keToan": "Accounting"
+      "keToan": "Accounting",
+      "productSpec": "Product Spec",
+      "productVariant": "Product Variant",
+      "otherTitle": "Other Departments"
     }
   },
   "header": {
     "toggleSidebar": "Toggle sidebar",
+    "collapseSidebar": "Collapse",
+    "expandSidebar": "Expand",
     "logout": "Logout",
     "logoutSuccessToast": "Logged out successfully!"
   },
@@ -69,8 +85,8 @@
   },
   "admin": {
     "addEmployee": {
-      "title": "Add Employee",
-      "description": "Enter information to create a new employee in the system",
+      "title": "Employee Management",
+      "description": "Manage employee list in the system",
       "employeeIdPlaceholder": "Enter employee ID",
       "firstNamePlaceholder": "Enter last name",
       "lastNamePlaceholder": "Enter first name",
@@ -78,32 +94,71 @@
       "submit": "Add Employee",
       "submitting": "Adding...",
       "successToast": "Employee added successfully!",
-      "errorToast": "Failed to add employee!"
+      "errorToast": "Failed to add employee!",
+      "editTitle": "Edit Employee",
+      "successEditToast": "Employee updated successfully!",
+      "errorEditToast": "Failed to update employee!"
     },
     "addUserAccount": {
-      "title": "Add User Account",
-      "description": "Enter information to create a login account for the employee",
+      "title": "Account Management",
+      "description": "Manage employee login accounts",
       "employeeIdPlaceholder": "Enter employee ID",
       "usernamePlaceholder": "Enter username",
       "emailLabel": "Email (optional)",
       "emailPlaceholder": "Enter email address",
       "passwordPlaceholder": "Enter password (at least 8 characters)",
+      "passwordEditHint": "Leave blank to keep current password",
       "submit": "Add Account",
       "submitting": "Adding...",
       "successToast": "Account added successfully!",
       "errorToast": "Failed to add account!",
+      "editTitle": "Edit Account",
+      "successEditToast": "Account updated successfully!",
+      "errorEditToast": "Failed to update account!",
       "EMPLOYEE_NOT_FOUND": "Employee with ID {{employeeId}} not found",
       "USERNAME_TAKEN": "Username {{username}} is already taken"
     },
     "addEmployeeGroup": {
-      "title": "Add Employee Group",
-      "description": "Enter information to create a new employee group",
+      "title": "Employee Group Management",
+      "description": "Manage employee groups",
       "codePlaceholder": "Enter group code",
       "namePlaceholder": "Enter group name",
       "submit": "Add Group",
       "submitting": "Adding...",
       "successToast": "Employee group added successfully!",
-      "errorToast": "Failed to add employee group!"
+      "errorToast": "Failed to add employee group!",
+      "editTitle": "Edit Employee Group",
+      "successEditToast": "Employee group updated successfully!",
+      "errorEditToast": "Failed to update employee group!"
+    },
+    "productSpec": {
+      "title": "Product Spec",
+      "description": "Manage product specifications and characteristics",
+      "searchPlaceholder": "Search by code...",
+      "codePlaceholder": "Enter spec code",
+      "shapePlaceholder": "Enter shape",
+      "descriptionPlaceholder": "Enter description",
+      "submit": "Add Product Spec",
+      "submitting": "Adding...",
+      "successToast": "Product spec added successfully!",
+      "errorToast": "Failed to add product spec!",
+      "editTitle": "Edit Product Spec",
+      "successEditToast": "Product spec updated successfully!",
+      "errorEditToast": "Failed to update product spec!",
+      "notFound": "Product spec not found"
+    },
+    "productVariant": {
+      "title": "Product Variant",
+      "description": "Manage product color and style variants",
+      "codePlaceholder": "Enter variant code",
+      "descriptionPlaceholder": "Enter description",
+      "submit": "Add Product Variant",
+      "submitting": "Adding...",
+      "successToast": "Product variant added successfully!",
+      "errorToast": "Failed to add product variant!",
+      "editTitle": "Edit Product Variant",
+      "successEditToast": "Product variant updated successfully!",
+      "errorEditToast": "Failed to update product variant!"
     }
   },
   "departments": {
@@ -137,7 +192,34 @@
   },
   "errors": {
     "title": "An Error Occurred",
-    "description": "Please try again or contact the administrator."
+    "description": "Please try again or contact the administrator.",
+    "system": {
+      "unauthorized": "You are not authorized. Please login again.",
+      "internalServerError": "A system error occurred. Please try again later.",
+      "tooManyRequests": "Too many requests. Please try again later.",
+      "forbidden": "Account {{username}} is locked, please contact administrator"
+    },
+    "employee": {
+      "notFound": "Employee with ID {{employeeId}} not found",
+      "alreadyExists": "Employee with ID {{employeeId}} already has an account"
+    },
+    "userAccount": {
+      "userAccountEmployeeExists": "Employee with ID {{employeeId}} already has an account",
+      "alreadyExists": "Username {{username}} is already taken",
+      "invalidPassword": "Password must be at least 8 characters",
+      "unauthorized": "Invalid username or password"
+    },
+    "employeeGroup": {
+      "alreadyExists": "Employee group with code {{code}} already exists"
+    },
+    "productSpecification": {
+      "alreadyExists": "Product spec {{code}} already exists",
+      "notFound": "Product spec not found"
+    },
+    "productVariant": {
+      "alreadyExists": "Product variant {{code}} already exists",
+      "notFound": "Product variant not found"
+    }
   },
   "fields": {
     "username": "Username",
@@ -148,7 +230,16 @@
     "email": "Email",
     "employeeGroup": "Employee Group",
     "employeeGroupCode": "Group Code",
-    "employeeGroupName": "Group Name"
+    "employeeGroupName": "Group Name",
+    "code": "Code",
+    "name": "Name",
+    "area": "Dense Weave Area",
+    "width": "Total Length",
+    "height": "Specification",
+    "shape": "Shape",
+    "description": "Description",
+    "pik": "Weave Count",
+    "productSpecification": "Product Spec"
   },
   "validation": {
     "required": "{{field}} cannot be empty",

@@ -1,0 +1,12 @@
+fragment ProductSpecFragment on ProductSpecification {
+  id
+  code
+  area
+  width
+  height
+  shape
+  pik
+  description
+  createdAt
+  updatedAt
+}

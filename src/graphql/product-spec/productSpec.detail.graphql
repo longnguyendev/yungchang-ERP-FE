@@ -1,0 +1,17 @@
+query ProductSpec($id: Int!) {
+  productSpecification(id: $id) {
+    id
+    code
+    width
+    height
+    area
+    pik
+    shape
+    description
+    createdAt
+    updatedAt
+    variants {
+      ...ProductVariantFragment
+    }
+  }
+}

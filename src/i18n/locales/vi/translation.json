@@ -1,15 +1,26 @@
 {
   "common": {
     "appName": "Yung Chang ERP",
-    "loading": "Đang tải..."
+    "loading": "Đang tải...",
+    "showing": "Hiển thị {{from}} đến {{to}} trong tổng số {{total}}",
+    "previous": "Trước",
+    "next": "Sau",
+    "page": "Trang {{page}} / {{total}}",
+    "active": "Hoạt động",
+    "inactive": "Không hoạt động",
+    "noResults": "Không có kết quả nào",
+    "edit": "Sửa",
+    "save": "Lưu",
+    "cannotChange": "Không thể thay đổi mã này",
+    "back": "Quay lại"
   },
   "nav": {
     "dashboard": "Bảng điều khiển",
     "admin": {
       "title": "Quản lý Admin",
-      "addEmployee": "Thêm nhân viên",
-      "addUserAccount": "Thêm tài khoản nhân viên",
-      "addEmployeeGroup": "Thêm nhóm nhân viên"
+      "addEmployee": "Quản lý nhân viên",
+      "addUserAccount": "Quản lý tài khoản đăng nhập",
+      "addEmployeeGroup": "Quản lý nhóm nhân viên"
     },
     "departments": {
       "title": "Các phòng ban",
@@ -18,11 +29,16 @@
       "nghiepVu": "Nghiệp vụ",
       "donHang": "Đơn hàng",
       "sinhQuan": "Sinh quản",
-      "keToan": "Kế toán"
+      "keToan": "Kế toán",
+      "productSpec": "Mã vi tính",
+      "productVariant": "Mã hình thể",
+      "otherTitle": "Phòng ban khác"
     }
   },
   "header": {
     "toggleSidebar": "Mở sidebar",
+    "collapseSidebar": "Thu gọn",
+    "expandSidebar": "Mở rộng",
     "logout": "Đăng xuất",
     "logoutSuccessToast": "Đăng xuất thành công!"
   },
@@ -69,8 +85,8 @@
   },
   "admin": {
     "addEmployee": {
-      "title": "Thêm nhân viên",
-      "description": "Nhập thông tin để tạo nhân viên mới trong hệ thống",
+      "title": "Quản lý nhân viên",
+      "description": "Quản lý danh sách nhân viên trong hệ thống",
       "employeeIdPlaceholder": "Nhập mã nhân viên",
       "firstNamePlaceholder": "Nhập họ",
       "lastNamePlaceholder": "Nhập tên",
@@ -78,32 +94,71 @@
       "submit": "Thêm nhân viên",
       "submitting": "Đang thêm...",
       "successToast": "Thêm nhân viên thành công!",
-      "errorToast": "Thêm nhân viên thất bại!"
+      "errorToast": "Thêm nhân viên thất bại!",
+      "editTitle": "Sửa nhân viên",
+      "successEditToast": "Cập nhật nhân viên thành công!",
+      "errorEditToast": "Cập nhật nhân viên thất bại!"
     },
     "addUserAccount": {
-      "title": "Thêm tài khoản nhân viên",
-      "description": "Nhập thông tin để tạo tài khoản đăng nhập cho nhân viên",
+      "title": "Quản lý tài khoản đăng nhập",
+      "description": "Quản lý tài khoản đăng nhập của nhân viên",
       "employeeIdPlaceholder": "Nhập mã nhân viên",
       "usernamePlaceholder": "Nhập tên đăng nhập",
       "emailLabel": "Email (không bắt buộc)",
       "emailPlaceholder": "Nhập địa chỉ email",
       "passwordPlaceholder": "Nhập mật khẩu (tối thiểu 8 ký tự)",
+      "passwordEditHint": "Để trống nếu không muốn thay đổi mật khẩu",
       "submit": "Thêm tài khoản",
       "submitting": "Đang thêm...",
       "successToast": "Thêm tài khoản thành công!",
       "errorToast": "Thêm tài khoản thất bại!",
+      "editTitle": "Sửa tài khoản đăng nhập",
+      "successEditToast": "Cập nhật tài khoản thành công!",
+      "errorEditToast": "Cập nhật tài khoản thất bại!",
       "EMPLOYEE_NOT_FOUND": "Không tìm thấy nhân viên với mã {{employeeId}}",
       "USERNAME_TAKEN": "Tên đăng nhập {{username}} đã tồn tại"
     },
     "addEmployeeGroup": {
-      "title": "Thêm nhóm nhân viên",
-      "description": "Nhập thông tin để tạo nhóm nhân viên mới",
+      "title": "Quản lý nhóm nhân viên",
+      "description": "Quản lý danh sách nhóm nhân viên",
       "codePlaceholder": "Nhập mã nhóm",
       "namePlaceholder": "Nhập tên nhóm",
       "submit": "Thêm nhóm",
       "submitting": "Đang thêm...",
       "successToast": "Thêm nhóm nhân viên thành công!",
-      "errorToast": "Thêm nhóm nhân viên thất bại!"
+      "errorToast": "Thêm nhóm nhân viên thất bại!",
+      "editTitle": "Sửa nhóm nhân viên",
+      "successEditToast": "Cập nhật nhóm nhân viên thành công!",
+      "errorEditToast": "Cập nhật nhóm nhân viên thất bại!"
+    },
+    "productSpec": {
+      "title": "Mã vi tính",
+      "description": "Quản lý mã vi tính - mã mô tả đặc tính của sản phẩm",
+      "searchPlaceholder": "Tìm theo mã...",
+      "codePlaceholder": "Nhập mã vi tính",
+      "shapePlaceholder": "Nhập hình dạng",
+      "descriptionPlaceholder": "Nhập mô tả",
+      "submit": "Thêm mã vi tính",
+      "submitting": "Đang thêm...",
+      "successToast": "Thêm mã vi tính thành công!",
+      "errorToast": "Thêm mã vi tính thất bại!",
+      "editTitle": "Sửa mã vi tính",
+      "successEditToast": "Cập nhật mã vi tính thành công!",
+      "errorEditToast": "Cập nhật mã vi tính thất bại!",
+      "notFound": "Không tìm thấy mã vi tính"
+    },
+    "productVariant": {
+      "title": "Mã hình thể",
+      "description": "Quản lý mã hình thể - quyết định màu sắc sản phẩm",
+      "codePlaceholder": "Nhập mã hình thể",
+      "descriptionPlaceholder": "Nhập mô tả",
+      "submit": "Thêm mã hình thể",
+      "submitting": "Đang thêm...",
+      "successToast": "Thêm mã hình thể thành công!",
+      "errorToast": "Thêm mã hình thể thất bại!",
+      "editTitle": "Sửa mã hình thể",
+      "successEditToast": "Cập nhật mã hình thể thành công!",
+      "errorEditToast": "Cập nhật mã hình thể thất bại!"
     }
   },
   "departments": {
@@ -148,7 +203,16 @@
     "email": "Email",
     "employeeGroup": "Nhóm nhân viên",
     "employeeGroupCode": "Mã nhóm",
-    "employeeGroupName": "Tên nhóm"
+    "employeeGroupName": "Tên nhóm",
+    "code": "Mã",
+    "name": "Tên",
+    "area": "Vùng nền",
+    "width": "Tổng dài",
+    "height": "Quy cách",
+    "shape": "Hình dạng",
+    "description": "Mô tả",
+    "pik": "Số sợi",
+    "productSpecification": "Mã vi tính"
   },
   "validation": {
     "required": "{{field}} không được để trống",
@@ -178,6 +242,14 @@
     },
     "employeeGroup": {
       "alreadyExists": "Nhóm nhân viên với mã {{code}} đã tồn tại"
+    },
+    "productSpecification": {
+      "alreadyExists": "Mã vi tính {{code}} đã tồn tại",
+      "notFound": "Không tìm thấy mã vi tính"
+    },
+    "productVariant": {
+      "alreadyExists": "Mã hình thể {{code}} đã tồn tại",
+      "notFound": "Không tìm thấy mã hình thể"
     }
   }
 }

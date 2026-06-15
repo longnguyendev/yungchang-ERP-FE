@@ -1,0 +1,5 @@
+mutation UpdateUserAccount($employeeId: String!, $updateUserAccountInput: UpdateUserAccountInput!) {
+  updateUserAccount(employeeId: $employeeId, updateUserAccountInput: $updateUserAccountInput) {
+    ...UserAccountFragment
+  }
+}

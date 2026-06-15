@@ -5,7 +5,8 @@ export type CreateUserAccountFormValues = {
   employeeId: string;
   username: string;
   email?: string;
-  password: string;
+  password?: string;
+  isActive?: boolean;
 };
 
 export const createUserAccountSchema = (t: TFunction) =>
@@ -23,8 +24,7 @@ export const createUserAccountSchema = (t: TFunction) =>
       .or(z.literal("")),
     password: z
       .string()
-      .min(
-        8,
-        t("validation.minLength", { field: t("fields.password"), min: 8 }),
-      ),
+      .optional()
+      .or(z.literal("")),
+    isActive: z.boolean().optional(),
   });

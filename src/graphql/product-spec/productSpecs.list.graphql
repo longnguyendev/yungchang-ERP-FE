@@ -1,0 +1,9 @@
+query ProductSpecs($pagination: PaginationArgs, $search: String) {
+  productSpecifications(pagination: $pagination, search: $search) {
+    hasNextPage
+    totalCount
+    nodes {
+      ...ProductSpecFragment
+    }
+  }
+}

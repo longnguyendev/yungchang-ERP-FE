@@ -1,0 +1,5 @@
+mutation UpdateProductSpec($updateProductSpecificationInput: UpdateProductSpecificationInput!) {
+  updateProductSpecification(updateProductSpecificationInput: $updateProductSpecificationInput) {
+    ...ProductSpecFragment
+  }
+}

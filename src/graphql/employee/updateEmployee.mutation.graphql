@@ -1,0 +1,5 @@
+mutation UpdateEmployee($updateEmployeeInput: UpdateEmployeeInput!) {
+  updateEmployee(updateEmployeeInput: $updateEmployeeInput) {
+    ...EmployeeFragment
+  }
+}

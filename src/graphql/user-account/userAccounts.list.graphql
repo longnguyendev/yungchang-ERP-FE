@@ -1,0 +1,9 @@
+query UserAccounts($pagination: PaginationArgs) {
+  userAccounts(pagination: $pagination) {
+    hasNextPage
+    totalCount
+    nodes {
+      ...UserAccountFragment
+    }
+  }
+}

@@ -35,15 +35,15 @@ const queryClient = new QueryClient({
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <I18nProvider>
-      <ErrorBoundary>
-        <QueryClientProvider client={queryClient}>
+    <QueryClientProvider client={queryClient}>
+      <I18nProvider>
+        <ErrorBoundary>
           <AuthProvider>
             <App />
             <Toaster position="top-center" richColors />
           </AuthProvider>
-        </QueryClientProvider>
-      </ErrorBoundary>
-    </I18nProvider>
+        </ErrorBoundary>
+      </I18nProvider>
+    </QueryClientProvider>
   </StrictMode>,
 );

@@ -6,12 +6,20 @@ import { AuthLayout, BaseLayout } from "@/layouts";
 
 const DashboardPage = lazy(() => import("@/pages/dashboard/DashboardPage"));
 const LoginPage = lazy(() => import("@/pages/auth/LoginPage"));
-const AddEmployeePage = lazy(() => import("@/pages/admin/AddEmployeePage"));
-const AddUserAccountPage = lazy(
-  () => import("@/pages/admin/AddUserAccountPage"),
+const EmployeeListPage = lazy(
+  () => import("@/features/employee/components/EmployeeListPage"),
 );
-const AddEmployeeGroupPage = lazy(
-  () => import("@/pages/admin/AddEmployeeGroupPage"),
+const UserAccountListPage = lazy(
+  () => import("@/features/user-account/components/UserAccountListPage"),
+);
+const EmployeeGroupListPage = lazy(
+  () => import("@/features/employee-group/components/EmployeeGroupListPage"),
+);
+const ProductSpecListPage = lazy(
+  () => import("@/features/product-spec/components/ProductSpecListPage"),
+);
+const ProductVariantListPage = lazy(
+  () => import("@/features/product-variant/components/ProductVariantListPage"),
 );
 const ThietKePage = lazy(() => import("@/pages/departments/ThietKePage"));
 const MauPage = lazy(() => import("@/pages/departments/MauPage"));
@@ -37,13 +45,19 @@ function App() {
             <Route path="/" element={<BaseLayout />}>
               <Route index element={<DashboardPage />} />
               <Route path="admin">
-                <Route path="employee" element={<AddEmployeePage />} />
-                <Route path="user-account" element={<AddUserAccountPage />} />
-                <Route path="employee-group" element={<AddEmployeeGroupPage />} />
+                <Route path="employee" element={<EmployeeListPage />} />
+                <Route path="user-account" element={<UserAccountListPage />} />
+                <Route path="employee-group" element={<EmployeeGroupListPage />} />
               </Route>
               <Route path="departments">
-                <Route path="thiet-ke" element={<ThietKePage />} />
-                <Route path="mau" element={<MauPage />} />
+                <Route path="thiet-ke">
+                  <Route index element={<ThietKePage />} />
+                  <Route path="product-spec" element={<ProductSpecListPage />} />
+                </Route>
+                <Route path="mau">
+                  <Route index element={<MauPage />} />
+                  <Route path="product-variant" element={<ProductVariantListPage />} />
+                </Route>
                 <Route path="nghiep-vu" element={<NghiepVuPage />} />
                 <Route path="don-hang" element={<DonHangPage />} />
                 <Route path="sinh-quan" element={<SinhQuanPage />} />

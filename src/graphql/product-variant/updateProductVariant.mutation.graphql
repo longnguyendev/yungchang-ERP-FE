@@ -1,0 +1,5 @@
+mutation UpdateProductVariant($updateProductVariantInput: UpdateProductVariantInput!) {
+  updateProductVariant(updateProductVariantInput: $updateProductVariantInput) {
+    ...ProductVariantFragment
+  }
+}

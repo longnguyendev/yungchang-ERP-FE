@@ -1,0 +1,9 @@
+query Employees($pagination: PaginationArgs) {
+  employees(pagination: $pagination) {
+    hasNextPage
+    totalCount
+    nodes {
+      ...EmployeeFragment
+    }
+  }
+}

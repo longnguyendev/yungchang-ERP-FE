@@ -1,0 +1,9 @@
+query ProductVariants($pagination: PaginationArgs, $productSpecificationId: Int) {
+  productVariants(pagination: $pagination, productSpecificationId: $productSpecificationId) {
+    hasNextPage
+    totalCount
+    nodes {
+      ...ProductVariantFragment
+    }
+  }
+}

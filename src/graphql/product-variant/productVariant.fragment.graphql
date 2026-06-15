@@ -1,0 +1,12 @@
+fragment ProductVariantFragment on ProductVariant {
+  id
+  code
+  description
+  productSpecificationId
+  productSpecification {
+    id
+    code
+  }
+  createdAt
+  updatedAt
+}

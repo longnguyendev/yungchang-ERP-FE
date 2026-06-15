@@ -1,0 +1,5 @@
+mutation UpdateEmployeeGroup($updateEmployeeGroupInput: UpdateEmployeeGroupInput!) {
+  updateEmployeeGroup(updateEmployeeGroupInput: $updateEmployeeGroupInput) {
+    ...EmployeeGroupFragment
+  }
+}

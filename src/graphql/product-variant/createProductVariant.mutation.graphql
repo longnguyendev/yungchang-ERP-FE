@@ -1,0 +1,5 @@
+mutation CreateProductVariant($createProductVariantInput: CreateProductVariantInput!) {
+  createProductVariant(createProductVariantInput: $createProductVariantInput) {
+    ...ProductVariantFragment
+  }
+}

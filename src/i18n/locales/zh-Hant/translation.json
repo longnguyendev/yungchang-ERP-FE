@@ -1,14 +1,26 @@
 {
   "common": {
     "appName": "Yung Chang ERP",
-    "loading": "載入中..."
+    "loading": "載入中...",
+    "showing": "顯示第 {{from}} 至 {{to}} 筆，共 {{total}} 筆",
+    "previous": "上一頁",
+    "next": "下一頁",
+    "page": "第 {{page}} / {{total}} 頁",
+    "active": "啟用",
+    "inactive": "停用",
+    "noResults": "沒有結果",
+    "edit": "編輯",
+    "save": "儲存",
+    "cannotChange": "無法更改此編號",
+    "back": "返回"
   },
   "nav": {
     "dashboard": "儀表板",
     "admin": {
       "title": "管理員管理",
-      "addEmployee": "新增員工",
-      "addUserAccount": "新增使用者帳號"
+      "addEmployee": "員工管理",
+      "addUserAccount": "帳號管理",
+      "addEmployeeGroup": "員工群組管理"
     },
     "departments": {
       "title": "各部門",
@@ -17,11 +29,16 @@
       "nghiepVu": "業務",
       "donHang": "訂單",
       "sinhQuan": "生產",
-      "keToan": "會計"
+      "keToan": "會計",
+      "productSpec": "產品規格",
+      "productVariant": "產品變體",
+      "otherTitle": "其他部門"
     }
   },
   "header": {
     "toggleSidebar": "切換側邊欄",
+    "collapseSidebar": "折疊",
+    "expandSidebar": "展開",
     "logout": "登出",
     "logoutSuccessToast": "登出成功！"
   },
@@ -68,8 +85,8 @@
   },
   "admin": {
     "addEmployee": {
-      "title": "新增員工",
-      "description": "請輸入資訊以在系統中建立新員工",
+      "title": "員工管理",
+      "description": "管理系統中的員工列表",
       "employeeIdPlaceholder": "請輸入員工編號",
       "firstNamePlaceholder": "請輸入姓",
       "lastNamePlaceholder": "請輸入名",
@@ -77,22 +94,71 @@
       "submit": "新增員工",
       "submitting": "新增中...",
       "successToast": "員工新增成功！",
-      "errorToast": "員工新增失敗！"
+      "errorToast": "員工新增失敗！",
+      "editTitle": "編輯員工",
+      "successEditToast": "員工更新成功！",
+      "errorEditToast": "員工更新失敗！"
     },
     "addUserAccount": {
-      "title": "新增使用者帳號",
-      "description": "請輸入資訊以為員工建立登入帳號",
+      "title": "帳號管理",
+      "description": "管理員工登入帳號",
       "employeeIdPlaceholder": "請輸入員工編號",
       "usernamePlaceholder": "請輸入使用者名稱",
       "emailLabel": "電子郵件（選填）",
       "emailPlaceholder": "請輸入電子郵件地址",
       "passwordPlaceholder": "請輸入密碼（至少 6 個字元）",
+      "passwordEditHint": "留空則不更改密碼",
       "submit": "新增帳號",
       "submitting": "新增中...",
       "successToast": "帳號新增成功！",
       "errorToast": "帳號新增失敗！",
+      "editTitle": "編輯帳號",
+      "successEditToast": "帳號更新成功！",
+      "errorEditToast": "帳號更新失敗！",
       "EMPLOYEE_NOT_FOUND": "找不到 ID 為 {{employeeId}} 的員工",
       "USERNAME_TAKEN": "使用者名稱 {{username}} 已被使用"
+    },
+    "addEmployeeGroup": {
+      "title": "員工群組管理",
+      "description": "管理員工群組列表",
+      "codePlaceholder": "請輸入群組代碼",
+      "namePlaceholder": "請輸入群組名稱",
+      "submit": "新增群組",
+      "submitting": "新增中...",
+      "successToast": "員工群組新增成功！",
+      "errorToast": "員工群組新增失敗！",
+      "editTitle": "編輯員工群組",
+      "successEditToast": "員工群組更新成功！",
+      "errorEditToast": "員工群組更新失敗！"
+    },
+    "productSpec": {
+      "title": "產品規格",
+      "description": "管理產品規格與特性",
+      "searchPlaceholder": "依代碼搜尋...",
+      "codePlaceholder": "請輸入規格代碼",
+      "shapePlaceholder": "請輸入形狀",
+      "descriptionPlaceholder": "請輸入描述",
+      "submit": "新增產品規格",
+      "submitting": "新增中...",
+      "successToast": "產品規格新增成功！",
+      "errorToast": "產品規格新增失敗！",
+      "editTitle": "編輯產品規格",
+      "successEditToast": "產品規格更新成功！",
+      "errorEditToast": "產品規格更新失敗！",
+      "notFound": "找不到產品規格"
+    },
+    "productVariant": {
+      "title": "產品變體",
+      "description": "管理產品顏色與款式變體",
+      "codePlaceholder": "請輸入變體代碼",
+      "descriptionPlaceholder": "請輸入描述",
+      "submit": "新增產品變體",
+      "submitting": "新增中...",
+      "successToast": "產品變體新增成功！",
+      "errorToast": "產品變體新增失敗！",
+      "editTitle": "編輯產品變體",
+      "successEditToast": "產品變體更新成功！",
+      "errorEditToast": "產品變體更新失敗！"
     }
   },
   "departments": {
@@ -126,7 +192,34 @@
   },
   "errors": {
     "title": "發生錯誤",
-    "description": "請重試或聯絡管理員。"
+    "description": "請重試或聯絡管理員。",
+    "system": {
+      "unauthorized": "您沒有權限，請重新登入。",
+      "internalServerError": "系統發生錯誤，請稍後再試。",
+      "tooManyRequests": "請求過多，請稍後再試。",
+      "forbidden": "帳號 {{username}} 已被鎖定，請聯絡管理員"
+    },
+    "employee": {
+      "notFound": "找不到 ID 為 {{employeeId}} 的員工",
+      "alreadyExists": "ID 為 {{employeeId}} 的員工已有帳號"
+    },
+    "userAccount": {
+      "userAccountEmployeeExists": "ID 為 {{employeeId}} 的員工已有帳號",
+      "alreadyExists": "使用者名稱 {{username}} 已被使用",
+      "invalidPassword": "密碼至少需要 8 個字元",
+      "unauthorized": "使用者名稱或密碼無效"
+    },
+    "employeeGroup": {
+      "alreadyExists": "代碼為 {{code}} 的員工群組已存在"
+    },
+    "productSpecification": {
+      "alreadyExists": "產品規格 {{code}} 已存在",
+      "notFound": "找不到產品規格"
+    },
+    "productVariant": {
+      "alreadyExists": "產品變體 {{code}} 已存在",
+      "notFound": "找不到產品變體"
+    }
   },
   "fields": {
     "username": "使用者名稱",
@@ -134,7 +227,19 @@
     "employeeId": "員工編號",
     "firstName": "姓",
     "lastName": "名",
-    "email": "電子郵件"
+    "email": "電子郵件",
+    "employeeGroup": "員工群組",
+    "employeeGroupCode": "群組代碼",
+    "employeeGroupName": "群組名稱",
+    "code": "代碼",
+    "name": "名稱",
+    "area": "底紋區域",
+    "width": "總長度",
+    "height": "規格",
+    "shape": "形狀",
+    "description": "描述",
+    "pik": "紗線數",
+    "productSpecification": "產品規格"
   },
   "validation": {
     "required": "{{field}}不能為空",

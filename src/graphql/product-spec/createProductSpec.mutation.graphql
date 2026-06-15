@@ -1,0 +1,5 @@
+mutation CreateProductSpec($createProductSpecificationInput: CreateProductSpecificationInput!) {
+  createProductSpecification(createProductSpecificationInput: $createProductSpecificationInput) {
+    ...ProductSpecFragment
+  }
+}
