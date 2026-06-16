@@ -20,7 +20,9 @@
       "title": "管理員管理",
       "addEmployee": "員工管理",
       "addUserAccount": "帳號管理",
-      "addEmployeeGroup": "員工群組管理"
+      "addEmployeeGroup": "員工群組管理",
+      "addBrand": "品牌管理",
+      "addProductType": "產品類型管理"
     },
     "departments": {
       "title": "各部門",
@@ -60,27 +62,23 @@
   "dashboard": {
     "greeting": "歡迎，{{lastName}} {{firstName}}！",
     "subtitle": "Yung Chang ERP 企業管理系統",
+    "vsYesterday": "與昨日相比",
+    "vsLastMonth": "與上月相比",
     "stats": {
-      "employees": {
-        "title": "員工",
-        "value": "更新中",
-        "description": "員工總數"
-      },
-      "accounts": {
-        "title": "帳號",
-        "value": "更新中",
-        "description": "帳號總數"
-      },
-      "departments": {
-        "title": "部門",
-        "value": "6",
-        "description": "部門總數"
-      },
-      "activity": {
-        "title": "活動",
-        "value": "運行中",
-        "description": "系統狀態"
-      }
+      "onlineEmployees": "在線員工",
+      "monthlyOrders": "本月訂單",
+      "inProduction": "生產中",
+      "completedToday": "今日完成"
+    },
+    "revenue": {
+      "today": "今日營收",
+      "month": "本月營收"
+    },
+    "charts": {
+      "monthlyComparison": "月度營收比較",
+      "thisYear": "今年",
+      "lastYear": "去年",
+      "productionStatus": "生產狀態"
     }
   },
   "admin": {
@@ -130,6 +128,32 @@
       "editTitle": "編輯員工群組",
       "successEditToast": "員工群組更新成功！",
       "errorEditToast": "員工群組更新失敗！"
+    },
+    "addBrand": {
+      "title": "品牌管理",
+      "description": "管理產品品牌列表",
+      "codePlaceholder": "請輸入品牌代碼",
+      "namePlaceholder": "請輸入品牌名稱",
+      "submit": "新增品牌",
+      "submitting": "新增中...",
+      "successToast": "品牌新增成功！",
+      "errorToast": "品牌新增失敗！",
+      "editTitle": "編輯品牌",
+      "successEditToast": "品牌更新成功！",
+      "errorEditToast": "品牌更新失敗！"
+    },
+    "addProductType": {
+      "title": "產品類型管理",
+      "description": "管理產品類型列表",
+      "codePlaceholder": "請輸入產品類型代碼",
+      "namePlaceholder": "請輸入產品類型名稱",
+      "submit": "新增產品類型",
+      "submitting": "新增中...",
+      "successToast": "產品類型新增成功！",
+      "errorToast": "產品類型新增失敗！",
+      "editTitle": "編輯產品類型",
+      "successEditToast": "產品類型更新成功！",
+      "errorEditToast": "產品類型更新失敗！"
     },
     "productSpec": {
       "title": "產品規格",
@@ -212,6 +236,14 @@
     "employeeGroup": {
       "alreadyExists": "代碼為 {{code}} 的員工群組已存在"
     },
+    "brand": {
+      "alreadyExists": "代碼為 {{code}} 的品牌已存在",
+      "notFound": "找不到品牌"
+    },
+    "productType": {
+      "alreadyExists": "代碼為 {{code}} 的產品類型已存在",
+      "notFound": "找不到產品類型"
+    },
     "productSpecification": {
       "alreadyExists": "產品規格 {{code}} 已存在",
       "notFound": "找不到產品規格"
@@ -231,6 +263,10 @@
     "employeeGroup": "員工群組",
     "employeeGroupCode": "群組代碼",
     "employeeGroupName": "群組名稱",
+    "brandCode": "品牌代碼",
+    "brandName": "品牌名稱",
+    "productTypeCode": "產品類型代碼",
+    "productTypeName": "產品類型名稱",
     "code": "代碼",
     "name": "名稱",
     "area": "底紋區域",

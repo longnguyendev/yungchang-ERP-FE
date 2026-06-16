@@ -1,0 +1,15 @@
+query Brands($pagination: PaginationArgs) {
+  brands(pagination: $pagination) {
+    hasNextPage
+    totalCount
+    edges {
+      cursor
+      node {
+        ...BrandFragment
+      }
+    }
+    nodes {
+      ...BrandFragment
+    }
+  }
+}

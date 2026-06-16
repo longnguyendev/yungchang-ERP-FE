@@ -1,0 +1,5 @@
+mutation UpdateBrand($updateBrandInput: UpdateBrandInput!) {
+  updateBrand(updateBrandInput: $updateBrandInput) {
+    ...BrandFragment
+  }
+}

@@ -20,7 +20,9 @@
       "title": "Admin Management",
       "addEmployee": "Employee Management",
       "addUserAccount": "Account Management",
-      "addEmployeeGroup": "Employee Group Management"
+      "addEmployeeGroup": "Employee Group Management",
+      "addBrand": "Brand Management",
+      "addProductType": "Product Type Management"
     },
     "departments": {
       "title": "Departments",
@@ -60,27 +62,23 @@
   "dashboard": {
     "greeting": "Welcome, {{lastName}} {{firstName}}!",
     "subtitle": "Yung Chang ERP Enterprise Management System",
+    "vsYesterday": "vs yesterday",
+    "vsLastMonth": "vs last month",
     "stats": {
-      "employees": {
-        "title": "Employees",
-        "value": "Updating",
-        "description": "Total employees"
-      },
-      "accounts": {
-        "title": "Accounts",
-        "value": "Updating",
-        "description": "Total accounts"
-      },
-      "departments": {
-        "title": "Departments",
-        "value": "6",
-        "description": "Total departments"
-      },
-      "activity": {
-        "title": "Activity",
-        "value": "Active",
-        "description": "System status"
-      }
+      "onlineEmployees": "Employees Online",
+      "monthlyOrders": "Monthly Orders",
+      "inProduction": "In Production",
+      "completedToday": "Completed Today"
+    },
+    "revenue": {
+      "today": "Today's Revenue",
+      "month": "Monthly Revenue"
+    },
+    "charts": {
+      "monthlyComparison": "Monthly Revenue Comparison",
+      "thisYear": "This Year",
+      "lastYear": "Last Year",
+      "productionStatus": "Production Status"
     }
   },
   "admin": {
@@ -130,6 +128,32 @@
       "editTitle": "Edit Employee Group",
       "successEditToast": "Employee group updated successfully!",
       "errorEditToast": "Failed to update employee group!"
+    },
+    "addBrand": {
+      "title": "Brand Management",
+      "description": "Manage product brands",
+      "codePlaceholder": "Enter brand code",
+      "namePlaceholder": "Enter brand name",
+      "submit": "Add Brand",
+      "submitting": "Adding...",
+      "successToast": "Brand added successfully!",
+      "errorToast": "Failed to add brand!",
+      "editTitle": "Edit Brand",
+      "successEditToast": "Brand updated successfully!",
+      "errorEditToast": "Failed to update brand!"
+    },
+    "addProductType": {
+      "title": "Product Type Management",
+      "description": "Manage product types",
+      "codePlaceholder": "Enter product type code",
+      "namePlaceholder": "Enter product type name",
+      "submit": "Add Product Type",
+      "submitting": "Adding...",
+      "successToast": "Product type added successfully!",
+      "errorToast": "Failed to add product type!",
+      "editTitle": "Edit Product Type",
+      "successEditToast": "Product type updated successfully!",
+      "errorEditToast": "Failed to update product type!"
     },
     "productSpec": {
       "title": "Product Spec",
@@ -212,6 +236,14 @@
     "employeeGroup": {
       "alreadyExists": "Employee group with code {{code}} already exists"
     },
+    "brand": {
+      "alreadyExists": "Brand with code {{code}} already exists",
+      "notFound": "Brand not found"
+    },
+    "productType": {
+      "alreadyExists": "Product type with code {{code}} already exists",
+      "notFound": "Product type not found"
+    },
     "productSpecification": {
       "alreadyExists": "Product spec {{code}} already exists",
       "notFound": "Product spec not found"
@@ -231,6 +263,10 @@
     "employeeGroup": "Employee Group",
     "employeeGroupCode": "Group Code",
     "employeeGroupName": "Group Name",
+    "brandCode": "Brand Code",
+    "brandName": "Brand Name",
+    "productTypeCode": "Product Type Code",
+    "productTypeName": "Product Type Name",
     "code": "Code",
     "name": "Name",
     "area": "Dense Weave Area",

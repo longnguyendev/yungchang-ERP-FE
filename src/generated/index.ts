@@ -35,9 +35,39 @@ export interface Auth {
   accessToken: Scalars["String"]["output"];
 }
 
+export interface Brand {
+  __typename?: "Brand";
+  code: Scalars["String"]["output"];
+  createdAt: Scalars["DateTime"]["output"];
+  createdBy: Scalars["String"]["output"];
+  id: Scalars["Int"]["output"];
+  name: Scalars["String"]["output"];
+  updatedAt: Scalars["DateTime"]["output"];
+  updatedBy?: Maybe<Scalars["String"]["output"]>;
+}
+
+export interface BrandConnection {
+  __typename?: "BrandConnection";
+  edges: Array<BrandEdge>;
+  hasNextPage: Scalars["Boolean"]["output"];
+  nodes: Array<Brand>;
+  totalCount: Scalars["Int"]["output"];
+}
+
+export interface BrandEdge {
+  __typename?: "BrandEdge";
+  cursor: Scalars["String"]["output"];
+  node: Brand;
+}
+
 export interface ChangePasswordInput {
   newPassword: Scalars["String"]["input"];
   oldPassword: Scalars["String"]["input"];
+}
+
+export interface CreateBrandInput {
+  code: Scalars["String"]["input"];
+  name: Scalars["String"]["input"];
 }
 
 export interface CreateEmployeeGroupInput {
@@ -61,6 +91,11 @@ export interface CreateProductSpecificationInput {
   pik: Scalars["Float"]["input"];
   shape?: InputMaybe<Scalars["String"]["input"]>;
   width: Scalars["Float"]["input"];
+}
+
+export interface CreateProductTypeInput {
+  code: Scalars["String"]["input"];
+  name: Scalars["String"]["input"];
 }
 
 export interface CreateProductVariantInput {
@@ -139,27 +174,37 @@ export interface MessageResult {
 export interface Mutation {
   __typename?: "Mutation";
   changePassword: MessageResult;
+  createBrand: Brand;
   createEmployee: Employee;
   createEmployeeGroup: EmployeeGroup;
   createProductSpecification: ProductSpecification;
+  createProductType: ProductType;
   createProductVariant: ProductVariant;
   createUserAccount: UserAccount;
+  removeBrand: Brand;
   removeEmployee: Employee;
   removeEmployeeGroup: EmployeeGroup;
   removeProductSpecification: ProductSpecification;
+  removeProductType: ProductType;
   removeProductVariant: ProductVariant;
   removeUserAccount: UserAccount;
   signIn: Auth;
   signOut: UserToken;
+  updateBrand: Brand;
   updateEmployee: Employee;
   updateEmployeeGroup: EmployeeGroup;
   updateProductSpecification: ProductSpecification;
+  updateProductType: ProductType;
   updateProductVariant: ProductVariant;
   updateUserAccount: UserAccount;
 }
 
 export interface MutationChangePasswordArgs {
   changePasswordInput: ChangePasswordInput;
+}
+
+export interface MutationCreateBrandArgs {
+  createBrandInput: CreateBrandInput;
 }
 
 export interface MutationCreateEmployeeArgs {
@@ -174,12 +219,20 @@ export interface MutationCreateProductSpecificationArgs {
   createProductSpecificationInput: CreateProductSpecificationInput;
 }
 
+export interface MutationCreateProductTypeArgs {
+  createProductTypeInput: CreateProductTypeInput;
+}
+
 export interface MutationCreateProductVariantArgs {
   createProductVariantInput: CreateProductVariantInput;
 }
 
 export interface MutationCreateUserAccountArgs {
   createUserAccountInput: CreateUserAccountInput;
+}
+
+export interface MutationRemoveBrandArgs {
+  id: Scalars["Int"]["input"];
 }
 
 export interface MutationRemoveEmployeeArgs {
@@ -191,6 +244,10 @@ export interface MutationRemoveEmployeeGroupArgs {
 }
 
 export interface MutationRemoveProductSpecificationArgs {
+  id: Scalars["Int"]["input"];
+}
+
+export interface MutationRemoveProductTypeArgs {
   id: Scalars["Int"]["input"];
 }
 
@@ -206,6 +263,10 @@ export interface MutationSignInArgs {
   signInInput: SignInInput;
 }
 
+export interface MutationUpdateBrandArgs {
+  updateBrandInput: UpdateBrandInput;
+}
+
 export interface MutationUpdateEmployeeArgs {
   updateEmployeeInput: UpdateEmployeeInput;
 }
@@ -216,6 +277,10 @@ export interface MutationUpdateEmployeeGroupArgs {
 
 export interface MutationUpdateProductSpecificationArgs {
   updateProductSpecificationInput: UpdateProductSpecificationInput;
+}
+
+export interface MutationUpdateProductTypeArgs {
+  updateProductTypeInput: UpdateProductTypeInput;
 }
 
 export interface MutationUpdateProductVariantArgs {
@@ -263,6 +328,31 @@ export interface ProductSpecificationEdge {
   node: ProductSpecification;
 }
 
+export interface ProductType {
+  __typename?: "ProductType";
+  code: Scalars["String"]["output"];
+  createdAt: Scalars["DateTime"]["output"];
+  createdBy: Scalars["String"]["output"];
+  id: Scalars["Int"]["output"];
+  name: Scalars["String"]["output"];
+  updatedAt: Scalars["DateTime"]["output"];
+  updatedBy?: Maybe<Scalars["String"]["output"]>;
+}
+
+export interface ProductTypeConnection {
+  __typename?: "ProductTypeConnection";
+  edges: Array<ProductTypeEdge>;
+  hasNextPage: Scalars["Boolean"]["output"];
+  nodes: Array<ProductType>;
+  totalCount: Scalars["Int"]["output"];
+}
+
+export interface ProductTypeEdge {
+  __typename?: "ProductTypeEdge";
+  cursor: Scalars["String"]["output"];
+  node: ProductType;
+}
+
 export interface ProductVariant {
   __typename?: "ProductVariant";
   code: Scalars["String"]["output"];
@@ -292,6 +382,8 @@ export interface ProductVariantEdge {
 
 export interface Query {
   __typename?: "Query";
+  brand: Brand;
+  brands: BrandConnection;
   employee: Employee;
   employeeGroup: EmployeeGroup;
   employeeGroups: EmployeeGroupConnection;
@@ -299,11 +391,21 @@ export interface Query {
   me: UserAccount;
   productSpecification: ProductSpecification;
   productSpecifications: ProductSpecificationConnection;
+  productType: ProductType;
+  productTypes: ProductTypeConnection;
   productVariant: ProductVariant;
   productVariants: ProductVariantConnection;
   refreshToken: Auth;
   userAccount: UserAccount;
   userAccounts: UserAccountConnection;
+}
+
+export interface QueryBrandArgs {
+  id: Scalars["Int"]["input"];
+}
+
+export interface QueryBrandsArgs {
+  pagination?: InputMaybe<PaginationArgs>;
 }
 
 export interface QueryEmployeeArgs {
@@ -331,6 +433,14 @@ export interface QueryProductSpecificationsArgs {
   search?: InputMaybe<Scalars["String"]["input"]>;
 }
 
+export interface QueryProductTypeArgs {
+  id: Scalars["Int"]["input"];
+}
+
+export interface QueryProductTypesArgs {
+  pagination?: InputMaybe<PaginationArgs>;
+}
+
 export interface QueryProductVariantArgs {
   id: Scalars["Int"]["input"];
 }
@@ -351,6 +461,12 @@ export interface QueryUserAccountsArgs {
 export interface SignInInput {
   password: Scalars["String"]["input"];
   username: Scalars["String"]["input"];
+}
+
+export interface UpdateBrandInput {
+  code?: InputMaybe<Scalars["String"]["input"]>;
+  id: Scalars["Int"]["input"];
+  name?: InputMaybe<Scalars["String"]["input"]>;
 }
 
 export interface UpdateEmployeeGroupInput {
@@ -376,6 +492,12 @@ export interface UpdateProductSpecificationInput {
   pik?: InputMaybe<Scalars["Float"]["input"]>;
   shape?: InputMaybe<Scalars["String"]["input"]>;
   width?: InputMaybe<Scalars["Float"]["input"]>;
+}
+
+export interface UpdateProductTypeInput {
+  code?: InputMaybe<Scalars["String"]["input"]>;
+  id: Scalars["Int"]["input"];
+  name?: InputMaybe<Scalars["String"]["input"]>;
 }
 
 export interface UpdateProductVariantInput {
@@ -430,6 +552,11 @@ export interface UserToken {
   updatedBy?: Maybe<Scalars["String"]["output"]>;
 }
 
+export interface CreateBrandInput {
+  code: string;
+  name: string;
+}
+
 export interface CreateEmployeeGroupInput {
   code: string;
   name: string;
@@ -451,6 +578,11 @@ export interface CreateProductSpecificationInput {
   pik: number;
   shape?: string | null | undefined;
   width: number;
+}
+
+export interface CreateProductTypeInput {
+  code: string;
+  name: string;
 }
 
 export interface CreateProductVariantInput {
@@ -477,6 +609,12 @@ export interface SignInInput {
   username: string;
 }
 
+export interface UpdateBrandInput {
+  code?: string | null | undefined;
+  id: number;
+  name?: string | null | undefined;
+}
+
 export interface UpdateEmployeeGroupInput {
   code?: string | null | undefined;
   id: number;
@@ -500,6 +638,12 @@ export interface UpdateProductSpecificationInput {
   pik?: number | null | undefined;
   shape?: string | null | undefined;
   width?: number | null | undefined;
+}
+
+export interface UpdateProductTypeInput {
+  code?: string | null | undefined;
+  id: number;
+  name?: string | null | undefined;
 }
 
 export interface UpdateProductVariantInput {
@@ -566,6 +710,70 @@ export type UserFragmentFragment = {
     isActive: boolean;
   };
 };
+
+export type BrandFragmentFragment = {
+  id: number;
+  code: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type BrandsQueryVariables = Exact<{
+  pagination?: PaginationArgs | null | undefined;
+}>;
+
+export interface BrandsQuery {
+  brands: {
+    hasNextPage: boolean;
+    totalCount: number;
+    edges: Array<{
+      cursor: string;
+      node: {
+        id: number;
+        code: string;
+        name: string;
+        createdAt: string;
+        updatedAt: string;
+      };
+    }>;
+    nodes: Array<{
+      id: number;
+      code: string;
+      name: string;
+      createdAt: string;
+      updatedAt: string;
+    }>;
+  };
+}
+
+export type CreateBrandMutationVariables = Exact<{
+  createBrandInput: CreateBrandInput;
+}>;
+
+export interface CreateBrandMutation {
+  createBrand: {
+    id: number;
+    code: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+  };
+}
+
+export type UpdateBrandMutationVariables = Exact<{
+  updateBrandInput: UpdateBrandInput;
+}>;
+
+export interface UpdateBrandMutation {
+  updateBrand: {
+    id: number;
+    code: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+  };
+}
 
 export type CreateEmployeeGroupMutationVariables = Exact<{
   createEmployeeGroupInput: CreateEmployeeGroupInput;
@@ -847,6 +1055,70 @@ export interface UpdateProductSpecMutation {
   };
 }
 
+export type CreateProductTypeMutationVariables = Exact<{
+  createProductTypeInput: CreateProductTypeInput;
+}>;
+
+export interface CreateProductTypeMutation {
+  createProductType: {
+    id: number;
+    code: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+  };
+}
+
+export type ProductTypeFragmentFragment = {
+  id: number;
+  code: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type ProductTypesQueryVariables = Exact<{
+  pagination?: PaginationArgs | null | undefined;
+}>;
+
+export interface ProductTypesQuery {
+  productTypes: {
+    hasNextPage: boolean;
+    totalCount: number;
+    edges: Array<{
+      cursor: string;
+      node: {
+        id: number;
+        code: string;
+        name: string;
+        createdAt: string;
+        updatedAt: string;
+      };
+    }>;
+    nodes: Array<{
+      id: number;
+      code: string;
+      name: string;
+      createdAt: string;
+      updatedAt: string;
+    }>;
+  };
+}
+
+export type UpdateProductTypeMutationVariables = Exact<{
+  updateProductTypeInput: UpdateProductTypeInput;
+}>;
+
+export interface UpdateProductTypeMutation {
+  updateProductType: {
+    id: number;
+    code: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+  };
+}
+
 export type CreateProductVariantMutationVariables = Exact<{
   createProductVariantInput: CreateProductVariantInput;
 }>;
@@ -998,6 +1270,15 @@ export const UserFragmentFragmentDoc = `
   }
 }
     `;
+export const BrandFragmentFragmentDoc = `
+    fragment BrandFragment on Brand {
+  id
+  code
+  name
+  createdAt
+  updatedAt
+}
+    `;
 export const EmployeeGroupFragmentFragmentDoc = `
     fragment EmployeeGroupFragment on EmployeeGroup {
   id
@@ -1031,6 +1312,15 @@ export const ProductSpecFragmentFragmentDoc = `
   shape
   pik
   description
+  createdAt
+  updatedAt
+}
+    `;
+export const ProductTypeFragmentFragmentDoc = `
+    fragment ProductTypeFragment on ProductType {
+  id
+  code
+  name
   createdAt
   updatedAt
 }
@@ -1289,6 +1579,179 @@ useSignOutMutation.fetcher = (
 ) =>
   fetcher<SignOutMutation, SignOutMutationVariables>(
     SignOutDocument,
+    variables,
+    options,
+  );
+
+export const BrandsDocument = `
+    query Brands($pagination: PaginationArgs) {
+  brands(pagination: $pagination) {
+    hasNextPage
+    totalCount
+    edges {
+      cursor
+      node {
+        ...BrandFragment
+      }
+    }
+    nodes {
+      ...BrandFragment
+    }
+  }
+}
+    ${BrandFragmentFragmentDoc}`;
+
+export const useBrandsQuery = <TData = BrandsQuery, TError = GraphqlAppError>(
+  variables?: BrandsQueryVariables,
+  options?: Omit<UseQueryOptions<BrandsQuery, TError, TData>, "queryKey"> & {
+    queryKey?: UseQueryOptions<BrandsQuery, TError, TData>["queryKey"];
+  },
+) => {
+  return useQuery<BrandsQuery, TError, TData>({
+    queryKey: variables === undefined ? ["Brands"] : ["Brands", variables],
+    queryFn: fetcher<BrandsQuery, BrandsQueryVariables>(
+      BrandsDocument,
+      variables,
+    ),
+    ...options,
+  });
+};
+
+useBrandsQuery.getKey = (variables?: BrandsQueryVariables) =>
+  variables === undefined ? ["Brands"] : ["Brands", variables];
+
+export const useInfiniteBrandsQuery = <
+  TData = InfiniteData<BrandsQuery>,
+  TError = GraphqlAppError,
+>(
+  variables: BrandsQueryVariables,
+  options: Omit<
+    UseInfiniteQueryOptions<BrandsQuery, TError, TData>,
+    "queryKey"
+  > & {
+    queryKey?: UseInfiniteQueryOptions<BrandsQuery, TError, TData>["queryKey"];
+  },
+) => {
+  return useInfiniteQuery<BrandsQuery, TError, TData>(
+    (() => {
+      const { queryKey: optionsQueryKey, ...restOptions } = options;
+      return {
+        queryKey:
+          (optionsQueryKey ?? variables === undefined)
+            ? ["Brands.infinite"]
+            : ["Brands.infinite", variables],
+        queryFn: (metaData) =>
+          fetcher<BrandsQuery, BrandsQueryVariables>(BrandsDocument, {
+            ...variables,
+            ...(metaData.pageParam ?? {}),
+          })(),
+        ...restOptions,
+      };
+    })(),
+  );
+};
+
+useInfiniteBrandsQuery.getKey = (variables?: BrandsQueryVariables) =>
+  variables === undefined
+    ? ["Brands.infinite"]
+    : ["Brands.infinite", variables];
+
+useBrandsQuery.fetcher = (
+  variables?: BrandsQueryVariables,
+  options?: RequestInit["headers"],
+) =>
+  fetcher<BrandsQuery, BrandsQueryVariables>(
+    BrandsDocument,
+    variables,
+    options,
+  );
+
+export const CreateBrandDocument = `
+    mutation CreateBrand($createBrandInput: CreateBrandInput!) {
+  createBrand(createBrandInput: $createBrandInput) {
+    ...BrandFragment
+  }
+}
+    ${BrandFragmentFragmentDoc}`;
+
+export const useCreateBrandMutation = <
+  TError = GraphqlAppError,
+  TContext = unknown,
+>(
+  options?: UseMutationOptions<
+    CreateBrandMutation,
+    TError,
+    CreateBrandMutationVariables,
+    TContext
+  >,
+) => {
+  return useMutation<
+    CreateBrandMutation,
+    TError,
+    CreateBrandMutationVariables,
+    TContext
+  >({
+    mutationKey: ["CreateBrand"],
+    mutationFn: (variables?: CreateBrandMutationVariables) =>
+      fetcher<CreateBrandMutation, CreateBrandMutationVariables>(
+        CreateBrandDocument,
+        variables,
+      )(),
+    ...options,
+  });
+};
+
+useCreateBrandMutation.fetcher = (
+  variables: CreateBrandMutationVariables,
+  options?: RequestInit["headers"],
+) =>
+  fetcher<CreateBrandMutation, CreateBrandMutationVariables>(
+    CreateBrandDocument,
+    variables,
+    options,
+  );
+
+export const UpdateBrandDocument = `
+    mutation UpdateBrand($updateBrandInput: UpdateBrandInput!) {
+  updateBrand(updateBrandInput: $updateBrandInput) {
+    ...BrandFragment
+  }
+}
+    ${BrandFragmentFragmentDoc}`;
+
+export const useUpdateBrandMutation = <
+  TError = GraphqlAppError,
+  TContext = unknown,
+>(
+  options?: UseMutationOptions<
+    UpdateBrandMutation,
+    TError,
+    UpdateBrandMutationVariables,
+    TContext
+  >,
+) => {
+  return useMutation<
+    UpdateBrandMutation,
+    TError,
+    UpdateBrandMutationVariables,
+    TContext
+  >({
+    mutationKey: ["UpdateBrand"],
+    mutationFn: (variables?: UpdateBrandMutationVariables) =>
+      fetcher<UpdateBrandMutation, UpdateBrandMutationVariables>(
+        UpdateBrandDocument,
+        variables,
+      )(),
+    ...options,
+  });
+};
+
+useUpdateBrandMutation.fetcher = (
+  variables: UpdateBrandMutationVariables,
+  options?: RequestInit["headers"],
+) =>
+  fetcher<UpdateBrandMutation, UpdateBrandMutationVariables>(
+    UpdateBrandDocument,
     variables,
     options,
   );
@@ -2009,6 +2472,192 @@ useUpdateProductSpecMutation.fetcher = (
 ) =>
   fetcher<UpdateProductSpecMutation, UpdateProductSpecMutationVariables>(
     UpdateProductSpecDocument,
+    variables,
+    options,
+  );
+
+export const CreateProductTypeDocument = `
+    mutation CreateProductType($createProductTypeInput: CreateProductTypeInput!) {
+  createProductType(createProductTypeInput: $createProductTypeInput) {
+    ...ProductTypeFragment
+  }
+}
+    ${ProductTypeFragmentFragmentDoc}`;
+
+export const useCreateProductTypeMutation = <
+  TError = GraphqlAppError,
+  TContext = unknown,
+>(
+  options?: UseMutationOptions<
+    CreateProductTypeMutation,
+    TError,
+    CreateProductTypeMutationVariables,
+    TContext
+  >,
+) => {
+  return useMutation<
+    CreateProductTypeMutation,
+    TError,
+    CreateProductTypeMutationVariables,
+    TContext
+  >({
+    mutationKey: ["CreateProductType"],
+    mutationFn: (variables?: CreateProductTypeMutationVariables) =>
+      fetcher<CreateProductTypeMutation, CreateProductTypeMutationVariables>(
+        CreateProductTypeDocument,
+        variables,
+      )(),
+    ...options,
+  });
+};
+
+useCreateProductTypeMutation.fetcher = (
+  variables: CreateProductTypeMutationVariables,
+  options?: RequestInit["headers"],
+) =>
+  fetcher<CreateProductTypeMutation, CreateProductTypeMutationVariables>(
+    CreateProductTypeDocument,
+    variables,
+    options,
+  );
+
+export const ProductTypesDocument = `
+    query ProductTypes($pagination: PaginationArgs) {
+  productTypes(pagination: $pagination) {
+    hasNextPage
+    totalCount
+    edges {
+      cursor
+      node {
+        ...ProductTypeFragment
+      }
+    }
+    nodes {
+      ...ProductTypeFragment
+    }
+  }
+}
+    ${ProductTypeFragmentFragmentDoc}`;
+
+export const useProductTypesQuery = <
+  TData = ProductTypesQuery,
+  TError = GraphqlAppError,
+>(
+  variables?: ProductTypesQueryVariables,
+  options?: Omit<
+    UseQueryOptions<ProductTypesQuery, TError, TData>,
+    "queryKey"
+  > & {
+    queryKey?: UseQueryOptions<ProductTypesQuery, TError, TData>["queryKey"];
+  },
+) => {
+  return useQuery<ProductTypesQuery, TError, TData>({
+    queryKey:
+      variables === undefined ? ["ProductTypes"] : ["ProductTypes", variables],
+    queryFn: fetcher<ProductTypesQuery, ProductTypesQueryVariables>(
+      ProductTypesDocument,
+      variables,
+    ),
+    ...options,
+  });
+};
+
+useProductTypesQuery.getKey = (variables?: ProductTypesQueryVariables) =>
+  variables === undefined ? ["ProductTypes"] : ["ProductTypes", variables];
+
+export const useInfiniteProductTypesQuery = <
+  TData = InfiniteData<ProductTypesQuery>,
+  TError = GraphqlAppError,
+>(
+  variables: ProductTypesQueryVariables,
+  options: Omit<
+    UseInfiniteQueryOptions<ProductTypesQuery, TError, TData>,
+    "queryKey"
+  > & {
+    queryKey?: UseInfiniteQueryOptions<
+      ProductTypesQuery,
+      TError,
+      TData
+    >["queryKey"];
+  },
+) => {
+  return useInfiniteQuery<ProductTypesQuery, TError, TData>(
+    (() => {
+      const { queryKey: optionsQueryKey, ...restOptions } = options;
+      return {
+        queryKey:
+          (optionsQueryKey ?? variables === undefined)
+            ? ["ProductTypes.infinite"]
+            : ["ProductTypes.infinite", variables],
+        queryFn: (metaData) =>
+          fetcher<ProductTypesQuery, ProductTypesQueryVariables>(
+            ProductTypesDocument,
+            { ...variables, ...(metaData.pageParam ?? {}) },
+          )(),
+        ...restOptions,
+      };
+    })(),
+  );
+};
+
+useInfiniteProductTypesQuery.getKey = (
+  variables?: ProductTypesQueryVariables,
+) =>
+  variables === undefined
+    ? ["ProductTypes.infinite"]
+    : ["ProductTypes.infinite", variables];
+
+useProductTypesQuery.fetcher = (
+  variables?: ProductTypesQueryVariables,
+  options?: RequestInit["headers"],
+) =>
+  fetcher<ProductTypesQuery, ProductTypesQueryVariables>(
+    ProductTypesDocument,
+    variables,
+    options,
+  );
+
+export const UpdateProductTypeDocument = `
+    mutation UpdateProductType($updateProductTypeInput: UpdateProductTypeInput!) {
+  updateProductType(updateProductTypeInput: $updateProductTypeInput) {
+    ...ProductTypeFragment
+  }
+}
+    ${ProductTypeFragmentFragmentDoc}`;
+
+export const useUpdateProductTypeMutation = <
+  TError = GraphqlAppError,
+  TContext = unknown,
+>(
+  options?: UseMutationOptions<
+    UpdateProductTypeMutation,
+    TError,
+    UpdateProductTypeMutationVariables,
+    TContext
+  >,
+) => {
+  return useMutation<
+    UpdateProductTypeMutation,
+    TError,
+    UpdateProductTypeMutationVariables,
+    TContext
+  >({
+    mutationKey: ["UpdateProductType"],
+    mutationFn: (variables?: UpdateProductTypeMutationVariables) =>
+      fetcher<UpdateProductTypeMutation, UpdateProductTypeMutationVariables>(
+        UpdateProductTypeDocument,
+        variables,
+      )(),
+    ...options,
+  });
+};
+
+useUpdateProductTypeMutation.fetcher = (
+  variables: UpdateProductTypeMutationVariables,
+  options?: RequestInit["headers"],
+) =>
+  fetcher<UpdateProductTypeMutation, UpdateProductTypeMutationVariables>(
+    UpdateProductTypeDocument,
     variables,
     options,
   );

@@ -1,0 +1,5 @@
+mutation CreateBrand($createBrandInput: CreateBrandInput!) {
+  createBrand(createBrandInput: $createBrandInput) {
+    ...BrandFragment
+  }
+}

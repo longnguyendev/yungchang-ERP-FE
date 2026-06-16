@@ -1,0 +1,7 @@
+fragment BrandFragment on Brand {
+  id
+  code
+  name
+  createdAt
+  updatedAt
+}

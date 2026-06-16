@@ -15,6 +15,12 @@ const UserAccountListPage = lazy(
 const EmployeeGroupListPage = lazy(
   () => import("@/features/employee-group/components/EmployeeGroupListPage"),
 );
+const BrandListPage = lazy(
+  () => import("@/features/brand/components/BrandListPage"),
+);
+const ProductTypeListPage = lazy(
+  () => import("@/features/product-type/components/ProductTypeListPage"),
+);
 const ProductSpecListPage = lazy(
   () => import("@/features/product-spec/components/ProductSpecListPage"),
 );
@@ -48,6 +54,8 @@ function App() {
                 <Route path="employee" element={<EmployeeListPage />} />
                 <Route path="user-account" element={<UserAccountListPage />} />
                 <Route path="employee-group" element={<EmployeeGroupListPage />} />
+                <Route path="brand" element={<BrandListPage />} />
+                <Route path="product-type" element={<ProductTypeListPage />} />
               </Route>
               <Route path="departments">
                 <Route path="thiet-ke">

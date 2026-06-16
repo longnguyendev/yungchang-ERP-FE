@@ -1,0 +1,7 @@
+fragment ProductTypeFragment on ProductType {
+  id
+  code
+  name
+  createdAt
+  updatedAt
+}

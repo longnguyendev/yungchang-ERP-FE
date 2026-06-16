@@ -1,0 +1,15 @@
+query ProductTypes($pagination: PaginationArgs) {
+  productTypes(pagination: $pagination) {
+    hasNextPage
+    totalCount
+    edges {
+      cursor
+      node {
+        ...ProductTypeFragment
+      }
+    }
+    nodes {
+      ...ProductTypeFragment
+    }
+  }
+}

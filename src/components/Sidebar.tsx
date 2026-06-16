@@ -17,6 +17,8 @@ import {
   Shield,
   Ruler,
   Palette,
+  Tag,
+  Boxes,
   type LucideIcon,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
@@ -243,6 +245,16 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           title: t('nav.admin.addEmployeeGroup'),
           path: '/admin/employee-group',
           icon: Users,
+        },
+        {
+          title: t('nav.admin.addBrand'),
+          path: '/admin/brand',
+          icon: Tag,
+        },
+        {
+          title: t('nav.admin.addProductType'),
+          path: '/admin/product-type',
+          icon: Boxes,
         },
       ],
     },

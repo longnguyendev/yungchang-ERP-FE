@@ -20,7 +20,9 @@
       "title": "Quản lý Admin",
       "addEmployee": "Quản lý nhân viên",
       "addUserAccount": "Quản lý tài khoản đăng nhập",
-      "addEmployeeGroup": "Quản lý nhóm nhân viên"
+      "addEmployeeGroup": "Quản lý nhóm nhân viên",
+      "addBrand": "Quản lý thương hiệu",
+      "addProductType": "Quản lý loại sản phẩm"
     },
     "departments": {
       "title": "Các phòng ban",
@@ -60,27 +62,23 @@
   "dashboard": {
     "greeting": "Chào mừng, {{lastName}} {{firstName}}!",
     "subtitle": "Hệ thống quản lý doanh nghiệp Yung Chang ERP",
+    "vsYesterday": "so với hôm qua",
+    "vsLastMonth": "so với tháng trước",
     "stats": {
-      "employees": {
-        "title": "Nhân viên",
-        "value": "Đang cập nhật",
-        "description": "Tổng số nhân viên"
-      },
-      "accounts": {
-        "title": "Tài khoản",
-        "value": "Đang cập nhật",
-        "description": "Tổng số tài khoản"
-      },
-      "departments": {
-        "title": "Phòng ban",
-        "value": "6",
-        "description": "Tổng số phòng ban"
-      },
-      "activity": {
-        "title": "Hoạt động",
-        "value": "Đang hoạt động",
-        "description": "Trạng thái hệ thống"
-      }
+      "onlineEmployees": "Nhân viên đang online",
+      "monthlyOrders": "Đơn hàng trong tháng",
+      "inProduction": "Đang sản xuất",
+      "completedToday": "Hoàn thành hôm nay"
+    },
+    "revenue": {
+      "today": "Doanh thu hôm nay",
+      "month": "Doanh thu tháng này"
+    },
+    "charts": {
+      "monthlyComparison": "So sánh doanh thu các tháng",
+      "thisYear": "Năm nay",
+      "lastYear": "Năm trước",
+      "productionStatus": "Trạng thái sản xuất"
     }
   },
   "admin": {
@@ -130,6 +128,32 @@
       "editTitle": "Sửa nhóm nhân viên",
       "successEditToast": "Cập nhật nhóm nhân viên thành công!",
       "errorEditToast": "Cập nhật nhóm nhân viên thất bại!"
+    },
+    "addBrand": {
+      "title": "Quản lý thương hiệu",
+      "description": "Quản lý danh sách thương hiệu sản phẩm",
+      "codePlaceholder": "Nhập mã thương hiệu",
+      "namePlaceholder": "Nhập tên thương hiệu",
+      "submit": "Thêm thương hiệu",
+      "submitting": "Đang thêm...",
+      "successToast": "Thêm thương hiệu thành công!",
+      "errorToast": "Thêm thương hiệu thất bại!",
+      "editTitle": "Sửa thương hiệu",
+      "successEditToast": "Cập nhật thương hiệu thành công!",
+      "errorEditToast": "Cập nhật thương hiệu thất bại!"
+    },
+    "addProductType": {
+      "title": "Quản lý loại sản phẩm",
+      "description": "Quản lý danh sách loại sản phẩm",
+      "codePlaceholder": "Nhập mã loại sản phẩm",
+      "namePlaceholder": "Nhập tên loại sản phẩm",
+      "submit": "Thêm loại sản phẩm",
+      "submitting": "Đang thêm...",
+      "successToast": "Thêm loại sản phẩm thành công!",
+      "errorToast": "Thêm loại sản phẩm thất bại!",
+      "editTitle": "Sửa loại sản phẩm",
+      "successEditToast": "Cập nhật loại sản phẩm thành công!",
+      "errorEditToast": "Cập nhật loại sản phẩm thất bại!"
     },
     "productSpec": {
       "title": "Mã vi tính",
@@ -204,6 +228,10 @@
     "employeeGroup": "Nhóm nhân viên",
     "employeeGroupCode": "Mã nhóm",
     "employeeGroupName": "Tên nhóm",
+    "brandCode": "Mã thương hiệu",
+    "brandName": "Tên thương hiệu",
+    "productTypeCode": "Mã loại sản phẩm",
+    "productTypeName": "Tên loại sản phẩm",
     "code": "Mã",
     "name": "Tên",
     "area": "Vùng nền",
@@ -242,6 +270,14 @@
     },
     "employeeGroup": {
       "alreadyExists": "Nhóm nhân viên với mã {{code}} đã tồn tại"
+    },
+    "brand": {
+      "alreadyExists": "Thương hiệu với mã {{code}} đã tồn tại",
+      "notFound": "Không tìm thấy thương hiệu"
+    },
+    "productType": {
+      "alreadyExists": "Loại sản phẩm với mã {{code}} đã tồn tại",
+      "notFound": "Không tìm thấy loại sản phẩm"
     },
     "productSpecification": {
       "alreadyExists": "Mã vi tính {{code}} đã tồn tại",

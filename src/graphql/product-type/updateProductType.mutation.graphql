@@ -1,0 +1,5 @@
+mutation UpdateProductType($updateProductTypeInput: UpdateProductTypeInput!) {
+  updateProductType(updateProductTypeInput: $updateProductTypeInput) {
+    ...ProductTypeFragment
+  }
+}
